@@ -14,6 +14,7 @@ TEMPLATE_PAGES = {
     'courses.html': 'courses/index.html',
     'static_index.html': 'index.html',
     '404.html': '404.html',
+    'llms.txt': 'llms.txt',
     }
 
 THEME = 'theme'
@@ -21,9 +22,10 @@ THEME = 'theme'
 STATIC_PATHS = ['images', 'static']
 # STATIC_EXCLUDE_SOURCES = False
 
-ARTICLE_URL = 'blog/{slug}'
+ARTICLE_URL = 'blog/{slug}/'
 ARTICLE_SAVE_AS = 'blog/{slug}/index.html'
 
+PAGE_URL = '{slug}/'
 PAGE_SAVE_AS = '{slug}/index.html'
 
 SITEMAP = {
@@ -38,10 +40,11 @@ SITEMAP = {
         'indexes': 'weekly',
         'pages': 'monthly'
         },
-    'exclude': ['tag/', 'category/', 'categories.html', 'tags.html', 'search/'],
+    'exclude': ['tag/', 'category/', 'author/', 'categories.html', 'tags.html',
+                'authors.html', 'archives.html', '404.html', 'llms.txt'],
     }
 
-FEED_DOMAIN = 'https://www.pythonforthelab.com'
+FEED_DOMAIN = SITEURL
 FEED_RSS = 'feed.rss'
 
 # MARKUP = ('rst', 'markdown',)
@@ -49,6 +52,8 @@ FEED_RSS = 'feed.rss'
 RELATIVE_URLS = False
 
 INDEX_SAVE_AS = 'blog/index.html'
+# Only the blog listing; tag/category/author/archive overview pages are thin and unlinked.
+DIRECT_TEMPLATES = ['index']
 
 DEFAULT_PAGINATION = 10
 
@@ -63,6 +68,16 @@ MARKDOWN = {
     }
 
 SIMILAR_POSTS_MAX_COUNT = 3
+
+# --- SEO / structured data -------------------------------------------------
+# Aquiles' canonical person entity lives on www.aquiles.me; every site in the
+# portfolio references the same @id so search engines merge the entity.
+AUTHOR_PERSON = {
+    '@type': 'Person',
+    '@id': 'https://www.aquiles.me/#person',
+    'name': 'Aquiles Carattino',
+    'url': 'https://www.aquiles.me/',
+}
 
 CSS_MIN = False
 HTML_MIN = False

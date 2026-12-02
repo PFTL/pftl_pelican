@@ -3,7 +3,20 @@
 {% block meta_header %}
 <meta name="description"
       content="Aquiles Carattino is the founder and responsible person behind Python for the Lab. All you want to know is here">
-<link rel="canonical" href="{{ SITEURL }}/about">
+<link rel="canonical" href="{{ SITEURL }}/about/">
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": SITEURL ~ "/about/",
+  "mainEntity": dict(AUTHOR_PERSON, **{
+    "image": SITEURL ~ "/" ~ THEME_STATIC_DIR ~ "/css/images/aquiles_carattino.jpeg",
+    "description": "Physicist, entrepreneur and Python developer; founder of Python for the Lab.",
+    "sameAs": ["https://www.aquiles.me/", "https://notes.aquiles.me/", "https://github.com/aquilesC",
+               "https://www.linkedin.com/in/aquic/", "https://orcid.org/0000-0002-1781-7565"]
+  })
+}|tojson }}
+</script>
 {% endblock %}
 
 {% block body %}
@@ -11,7 +24,7 @@
   <div class="lg:flex-col lg:lg:w-[880px] lg:ml-16">
     <nav class="lg:pr-8 w-full lg:pt-4">
       <div class="flex p-3 items-center justify-between">
-        <a class="flex-none" href="{{ SITEURL }}">
+        <a class="flex-none" href="{{ SITEURL }}/">
           <img id="site-logo" class="h-12"
                src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/logo-dark.svg"/>
         </a>
@@ -27,7 +40,7 @@
         </div>
       </div>
       <div id="menu"
-           class="pr-0 pb-8 mx-0 pt-8 pl-12 basis-full grow bg-white z-50 min-w-full hidden drop-shadow-lg border-b-8 border-b-red-700">
+           class="pr-0 pb-8 mx-0 pt-8 pl-12 basis-full grow bg-white relative z-50 min-w-full hidden drop-shadow-lg border-b-8 border-b-red-700">
         {% include "index_wide_menu.html" %}
       </div>
     </nav>
@@ -35,18 +48,6 @@
     </div>
   </div>
   <div class="hidden lg:block lg:w-72 ml-1 pl-2 mr-2 pt-4 w-72">
-    <div class="mb-8 shadow-2xl">
-      <form action="#" class="w-full pr-8 pt-4 text-xs">
-        <label for="search" class="relative block">
-          <img class="absolute w-4 h-4 top-1/2 -translate-y-1/2 left-3"
-               src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/search.svg">
-          <input id="search" data-stork="sitesearch" type="text"
-                 class="text-gray-800 pl-10 bg-white py-2 placeholder-gray-500 w-full border border-gray-600"
-                 placeholder="Type to Search">
-        </label>
-      </form>
-      <div data-stork="sitesearch-output"></div>
-    </div>
   </div>
 </header>
 
@@ -59,8 +60,8 @@
         </p>
         <p class="text-gray-800 leading-relaxed mb-1 lg:mb-4 lg:text-xl font-sans">
           I built this website to help scientists in their path to fully control scientific instrumentation.<br />
-          From microscopes to test benches, I have helped lots of people through my <a class="text-teal-700 hover:text-teal-600 underline underline-offset-1" href="/courses">courses</a> and
-          through <a class="text-teal-700 hover:text-teal-600 underline underline-offset-1" href="/hire-me">consultancy projects</a>.
+          From microscopes to test benches, I have helped lots of people through my <a class="text-teal-700 hover:text-teal-600 underline underline-offset-1" href="{{ SITEURL }}/courses/">courses</a> and
+          through <a class="text-teal-700 hover:text-teal-600 underline underline-offset-1" href="{{ SITEURL }}/hire-me/">consultancy projects</a>.
         </p>
         <p class="text-gray-800 leading-relaxed mb-1 lg:mb-4 lg:text-xl font-sans">
           I started developing Python programs while doing my PhD. I quickly learned that automation would open a fascinating world of experimentation. <br />
@@ -68,7 +69,7 @@
           to developing a core set of best practices that I have been predicating ever since.
         </p>
         <p class="text-gray-800 leading-relaxed mb-1 lg:mb-4 lg:text-xl font-sans">
-          I organize <a href="/courses" class="underline text-teal-700 hover:text-teal-600">Python workshops for scientists</a>, and <a href="/hire-me" class="underline text-teal-700 hover:text-teal-600">help companies</a> achieve their goals by embracing new paradigms. <br/>
+          I organize <a href="{{ SITEURL }}/courses/" class="underline text-teal-700 hover:text-teal-600">Python workshops for scientists</a>, and <a href="{{ SITEURL }}/hire-me/" class="underline text-teal-700 hover:text-teal-600">help companies</a> achieve their goals by embracing new paradigms. <br/>
           My goal is to help people avoid mistakes, and to develop a set of standards (both programs and practices) that enable the exchange of ideas and
           the joint development of solutions.
         </p>
@@ -79,13 +80,18 @@
           Once you realize you don't need to work around other's ideas, you can just push through and develop your own solutions, an entire world of
           opportunities opens in front of you.
         </p>
+        <p class="text-gray-800 leading-relaxed mb-1 lg:mb-4 lg:text-xl font-sans">
+          I write about science, technology and entrepreneurship on my personal website,
+          <a class="text-teal-700 hover:text-teal-600 underline underline-offset-1" href="https://www.aquiles.me/" rel="me">www.aquiles.me</a>,
+          and keep my working notes in a <a class="text-teal-700 hover:text-teal-600 underline underline-offset-1" href="https://notes.aquiles.me/" rel="me">digital garden</a>.
+        </p>
         <div>
           <a href="https://us21.list-manage.com/contact-form?u=f0d9bfa6188cdcc67890a07f6&form_id=23280542e88944b2a32bed276c724d1e">
             <button class="bg-blue-500 hover:bg-blue-400 text-white p-6 pl-8 before:align-middle before:inline-block before:content-aboutWhiteIcon before:h-6 before:w-6">
               Contact Me
             </button>
           </a>
-          <a href="/hire-me">
+          <a href="{{ SITEURL }}/hire-me/">
             <button class="bg-emerald-500 hover:bg-emerald-400 text-white p-6 pl-8 before:align-middle before:inline-block before:content-booksWhiteIcon before:h-6 before:w-6">
               Hire Me!
             </button>

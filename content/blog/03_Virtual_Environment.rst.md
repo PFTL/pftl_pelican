@@ -5,7 +5,7 @@ date: 2018-03-09
 description: |
     Isolate different development environments from each other to avoid
     overlaps
-image: '/images/virtual_environments_python.png'
+image: '/images/virtual_environments_python.jpg'
 subtitle: |
     Isolate different development environments from each other to avoid
     overlaps

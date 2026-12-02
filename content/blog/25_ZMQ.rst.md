@@ -5,7 +5,7 @@ date: '2018-12-17'
 description: |
     Introduction to using sockets for communication between different
     processes
-image: '/images/zmq.png'
+image: '/images/zmq.jpg'
 subtitle: |
     Introduction to using sockets for communication between different
     processes

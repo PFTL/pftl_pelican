@@ -1,27 +1,61 @@
 {% extends 'base.html' %}
 {% block title %}{{ article.title }}{% endblock %}
 {% block meta_header %}
-  <meta name="tags" content="{% for tag in article.tags %}{{ tag }}, {% endfor %}">
-  <meta name="description" content="{{ article.description }}">
+  {%- set article_url = SITEURL ~ '/' ~ article.url -%}
+  {%- set article_image = (SITEURL ~ article.image) if article.image and article.image.startswith('/') else article.image -%}
+  {%- set article_description = article.description or (article.summary|striptags|truncate(155)) -%}
+  <meta name="description" content="{{ article_description }}">
   <meta name="author" content="{{ article.author }}">
-  <link rel="canonical" href="{{ SITEURL }}/{{ article.url }}">
+  <link rel="canonical" href="{{ article_url }}">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:site_name" content="Python for the Lab">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="{{ SITEURL }}/{{ article.url }}">
+  <meta property="og:url" content="{{ article_url }}">
   <meta property="og:title" content="{{ article.title }}">
-  <meta property="og:description" content="{{ article.description }}">
-  <meta property="og:image" content="{{ article.image }}">
+  <meta property="og:description" content="{{ article_description }}">
+  {% if article_image %}<meta property="og:image" content="{{ article_image }}">{% endif %}
+  <meta property="article:published_time" content="{{ article.date.isoformat() }}">
+  {% if article.modified %}<meta property="article:modified_time" content="{{ article.modified.isoformat() }}">{% endif %}
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="{{ SITEURL }}/{{ article.url }}">
-  <meta property="twitter:title" content="{{ article.title }}">
-  <meta property="twitter:description" content="{{ article.description }}">
-  <meta property="twitter:image" content="{{ article.image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ article.title }}">
+  <meta name="twitter:description" content="{{ article_description }}">
+  {% if article_image %}<meta name="twitter:image" content="{{ article_image }}">{% endif %}
   <meta name="twitter:creator" content="@aquicarattino">
 
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": article_url ~ "#article",
+        "headline": article.title,
+        "description": article_description,
+        "url": article_url,
+        "mainEntityOfPage": article_url,
+        "image": article_image,
+        "datePublished": article.date.isoformat(),
+        "dateModified": (article.modified or article.date).isoformat(),
+        "inLanguage": "en",
+        "keywords": article.tags|map('string')|join(', '),
+        "author": AUTHOR_PERSON,
+        "publisher": {"@type": "Organization", "@id": SITEURL ~ "/#organization", "name": "Python for the Lab", "url": SITEURL ~ "/"},
+        "isPartOf": {"@id": SITEURL ~ "/#website"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": SITEURL ~ "/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITEURL ~ "/blog/"},
+          {"@type": "ListItem", "position": 3, "name": article.title, "item": article_url}
+        ]
+      }
+    ]
+  }|tojson }}
+  </script>
 {% endblock %}
 {% block head_scripts %}
   <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/prism.css"/>
@@ -32,7 +66,7 @@
     <div class="lg:flex-col lg:lg:w-[880px] lg:ml-16">
       <nav class="lg:pr-8 w-full lg:pt-4">
         <div class="flex p-3 items-center justify-between">
-          <a class="flex-none" href="{{ SITEURL }}">
+          <a class="flex-none" href="{{ SITEURL }}/">
             <img id="site-logo" class="h-12"
                  src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/logo-red.svg"/>
           </a>
@@ -48,7 +82,7 @@
           </div>
         </div>
         <div id="menu"
-             class="pr-0 pb-8 mx-0 pt-8 pl-12 basis-full grow bg-white z-30 min-w-full hidden drop-shadow-lg border-b-8 border-b-red-700">
+             class="pr-0 pb-8 mx-0 pt-8 pl-12 basis-full grow bg-white relative z-50 min-w-full hidden drop-shadow-lg border-b-8 border-b-red-700">
           {% include "index_wide_menu.html" %}
         </div>
       </nav>
@@ -56,18 +90,6 @@
       </div>
     </div>
     <div class="hidden lg:block lg:w-72 ml-1 pl-2 mr-2 pt-4 w-72">
-      <div class="mb-8 shadow-2xl">
-        <form action="#" class="w-full pr-8 pt-4 text-xs">
-          <label for="search" class="relative block">
-            <img class="absolute w-4 h-4 top-1/2 -translate-y-1/2 left-3"
-                 src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/search.svg">
-            <input id="search" data-stork="sitesearch" type="text"
-                   class="text-gray-800 pl-10 bg-white py-2 placeholder-gray-500 w-full border border-gray-600"
-                   placeholder="Type to Search">
-          </label>
-        </form>
-        <div data-stork="sitesearch-output"></div>
-      </div>
       <div class="py-2 shadow-2xl">
         <div class="text-gray-300">
           <span class="font-semibold text-sm">Get all the information directly to your inbox.</span>
@@ -108,13 +130,14 @@
     <div id="col-left" class="md:content-stretch lg:w-[880px]">
       <div class="relative text-gray-800 mx-2 z-40">
         <div class="md:-mt-32 lg:-mt-56 -mt-36 lg:mb-8">
-          <img src="{{ article.image }}" alt="{{ article.title }}" class="shadow-md lg:shadow-lg"/>
+          <img src="{{ article.image }}" alt="{{ article.title }}" class="shadow-md lg:shadow-lg" fetchpriority="high"/>
         </div>
         <h1 class="font-serif font-extrabold text-4xl leading-tight pb-2">{{ article.title }}</h1>
         <div class="font-sans font-bold text-xl">{{ article.description }}</div>
         <div class="text-sm text-gray-400">
           <span
-              class="inline-block before:inline-block before:mx-1 before:align-middle before:h-4 before:w-4 before:content-profile mr-1 pr-1 py-1">{{ article.author }}</span>
+              class="inline-block before:inline-block before:mx-1 before:align-middle before:h-4 before:w-4 before:content-profile mr-1 pr-1 py-1"><a href="{{ SITEURL }}/about/" class="hover:underline">{{ article.author }}</a></span>
+          <span
               class="inline-block before:inline-block before:mx-1 before:align-middle before:h-4 before:w-4 before:content-calendar mr-1 pr-1 py-1">{{ article.date.strftime('%Y-%m-%d') }}</span>
           {% if article.modified %}
           <span
@@ -137,7 +160,11 @@
       <div class="flex border-t text-lg px-4 pt-6 lg:pt-12 lg:mb-12">
         <div
             class="before:inset-y-1/2 before:inset-x-1 before:content-article before:h-6 before:w-6 before:inline-block before:align-middle"></div>
-        <div class="pl-8 text-gray-600 font-light">Article written by {{ article.author }}</div>
+        <div class="pl-8 text-gray-600 font-light">
+          Article written by <a href="https://www.aquiles.me/" class="font-normal text-gray-800 underline hover:text-red-700">{{ article.author }}</a>,
+          physicist and author of the book <a href="{{ SITEURL }}/books/" class="underline hover:text-red-700">Python for the Lab</a>.
+          <a href="{{ SITEURL }}/about/" class="underline hover:text-red-700">More about the author</a>.
+        </div>
       </div>
 
       <div class="pt-4 pb-6 md:px-4 border-t border-gray-200 justify-center">
@@ -182,7 +209,7 @@
                   <div class="sm:flex">
                     <div class="flex-none sm:w-64 md:w-96">
                       <img class="px-2 pb-4" src="{{ similar.image }}"
-                           alt="Illustration of {{ similar.title }}">
+                           alt="Illustration of {{ similar.title }}" loading="lazy" decoding="async">
                     </div>
                     <div class="px-4 sm:flex-auto">
                       <div class="text-gray-600 text-xs p-0.5">{{ similar.date.strftime('%Y-%m-%d') }}</div>
@@ -222,7 +249,7 @@
           the book
           <strong>Python For The
             Lab</strong></p>
-        <a href="{{ SITEURL }}/books">
+        <a href="{{ SITEURL }}/books/">
           <button class="bg-emerald-500 hover:scale-105 focus:bg-emerald-300 text-white p-4 mt-2 w-full md:max-w-2/3">
             Check out the books
           </button>

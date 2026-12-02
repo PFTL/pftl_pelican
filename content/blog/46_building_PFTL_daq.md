@@ -1,6 +1,6 @@
 ---
 author: Aquiles Carattino
-slug: instructions-to-build-the-python-for-the-lab-daq/
+slug: instructions-to-build-the-python-for-the-lab-daq
 date: '2021-03-27'
 description: The PFTL DAQ is the ideal companion for the Python for the Lab book
 image: '/images/python-arduino-fullsize.width-800.jpg'

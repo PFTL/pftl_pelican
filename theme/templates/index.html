@@ -1,25 +1,32 @@
 {% extends 'base.html' %}
 
-{% block title %}Python for experimental scientists{% endblock %}
+{% block title %}{% if tag %}Articles tagged {{ tag }}{% elif category %}{{ category }} articles{% elif author %}Articles by {{ author }}{% else %}Python tutorials for experimental scientists{% endif %}{% if articles_page and articles_page.number > 1 %} (page {{ articles_page.number }}){% endif %}{% endblock %}
 
 {% block meta_header %}
+{#- This template renders the blog listing and, through the fallback templates,
+    the tag/category/author archives. Archives are thin: keep them out of the index
+    but let crawlers follow their links. -#}
+{%- set page_url = SITEURL ~ '/' ~ (output_file|replace('index.html', '')) -%}
 <meta name="description"
-      content="We are experts at controlling scientific instruments with Python. From labs to companies that want to bring their software to the next level.">
-<link rel="canonical" href="{{ SITEURL }}">
+      content="Tutorials on Python for experimental scientists: controlling instruments, storing data, concurrency, and writing better scientific software.">
+{% if tag or category or author %}
+<meta name="robots" content="noindex, follow">
+{% else %}
+<link rel="canonical" href="{{ page_url }}">
+{% endif %}
 <!-- Open Graph / Facebook -->
 <meta property="og:site_name" content="Python for the Lab">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ SITEURL }}">
-<meta property="og:title" content="Python for the Lab">
-<meta property="og:description" content="Helping labs and companies control scientific instruments with Python">
-<meta property="og:image" content="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/static/img/pftl_OG.png">
+<meta property="og:url" content="{{ page_url }}">
+<meta property="og:title" content="Python for the Lab blog">
+<meta property="og:description" content="Tutorials on Python for experimental scientists">
+<meta property="og:image" content="{{ SITEURL }}/static/img/pftl_OG.png">
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="{{ SITEURL }}">
-<meta property="twitter:title" content="Python for the Lab">
-<meta property="twitter:description" content="Helping labs and companies control scientific instruments with Python">
-<meta property="twitter:image" content="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/static/images/pftl_OG.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python for the Lab blog">
+<meta name="twitter:description" content="Tutorials on Python for experimental scientists">
+<meta name="twitter:image" content="{{ SITEURL }}/static/img/pftl_OG.png">
 <meta name="twitter:creator" content="@aquicarattino">
 
 {% endblock %}
@@ -29,7 +36,7 @@
     <div class="lg:flex-col lg:max-w-5xl lg:ml-16">
         <nav class="lg:pr-8 w-full lg:pt-4">
             <div class="flex p-3 items-center justify-between">
-                <a class="flex-none" href="{{ SITEURL }}">
+                <a class="flex-none" href="{{ SITEURL }}/">
                     <img id="site-logo" class="h-12"
                          src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/logo-red.svg"/>
                 </a>
@@ -45,7 +52,7 @@
                 </div>
             </div>
             <div id="menu"
-                 class="pr-0 pb-8 mx-0 pt-8 pl-12 basis-full grow bg-white z-50 min-w-full hidden drop-shadow-lg border-b-8 border-b-red-700">
+                 class="pr-0 pb-8 mx-0 pt-8 pl-12 basis-full grow bg-white relative z-50 min-w-full hidden drop-shadow-lg border-b-8 border-b-red-700">
                 {% include "index_wide_menu.html" %}
             </div>
         </nav>
@@ -64,18 +71,6 @@
         </div>
     </div>
     <div class="hidden lg:block ml-1 pl-2 mr-2 pt-4 w-72">
-        <div class="mb-8 shadow-2xl">
-            <form action="#" class="w-full pr-8 pt-4 text-xs">
-                <label for="search" class="relative block">
-                    <img class="absolute w-4 h-4 top-1/2 -translate-y-1/2 left-3"
-                         src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/search.svg">
-                    <input id="search" data-stork="sitesearch" type="text"
-                           class="text-gray-800 pl-10 bg-white py-2 placeholder-gray-500 w-full border border-gray-600"
-                           placeholder="Type to Search">
-                </label>
-            </form>
-            <div data-stork="sitesearch-output"></div>
-        </div>
         <div class="pt-16 pb-8 shadow-2xl">
             <div class="text-gray-300">
                 <span class="font-semibold">Get all the information directly to your inbox.</span>

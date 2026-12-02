@@ -3,6 +3,7 @@ sys.path.append('.')
 from settings import *
 
 SITEURL = u'https://pythonforthelab.com'
+FEED_DOMAIN = SITEURL
 
 EXTRA_PATH_METADATA = {
     'static/robots.txt': {'path': 'robots.txt'},

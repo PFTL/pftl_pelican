@@ -3,7 +3,22 @@
 {% block meta_header %}
 <meta name="description"
       content="Support Python for the Lab buying its books. Thanks to the community we can keep writing the best tutorials for scientists.">
-<link rel="canonical" href="{{ SITEURL }}/books">
+<link rel="canonical" href="{{ SITEURL }}/books/">
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": SITEURL ~ "/books/#book",
+  "name": "Python for the Lab",
+  "description": "A practical guide to controlling scientific instruments with Python: best practices, worked examples and exercises for experimental scientists.",
+  "url": SITEURL ~ "/books/",
+  "author": AUTHOR_PERSON,
+  "publisher": {"@type": "Organization", "@id": SITEURL ~ "/#organization", "name": "Python for the Lab"},
+  "isbn": "9781716517686",
+  "inLanguage": "en",
+  "sameAs": ["https://gum.co/kgSsv"]
+}|tojson }}
+</script>
 {% endblock %}
 {% block head_scripts %}
 <script src="https://gumroad.com/js/gumroad.js"></script><{% endblock %}
@@ -12,7 +27,7 @@
     <div class="lg:flex-col lg:w-[880px] lg:ml-16">
         <nav class="lg:pr-8 w-full lg:pt-4">
             <div class="flex p-3 items-center justify-between">
-                <a class="flex-none" href="{{ SITEURL }}">
+                <a class="flex-none" href="{{ SITEURL }}/">
                     <img id="site-logo" class="h-12"
                          src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/logo-dark.svg"/>
                 </a>
@@ -28,7 +43,7 @@
                 </div>
             </div>
             <div id="menu"
-                 class="pr-0 pb-8 mx-0 pt-8 pl-12 basis-full grow bg-white z-50 min-w-full hidden drop-shadow-lg border-b-8 border-b-red-700">
+                 class="pr-0 pb-8 mx-0 pt-8 pl-12 basis-full grow bg-white relative z-50 min-w-full hidden drop-shadow-lg border-b-8 border-b-red-700">
                 {% include "index_wide_menu.html" %}
             </div>
         </nav>
@@ -36,18 +51,6 @@
         </div>
     </div>
     <div class="hidden lg:block lg:w-72 ml-1 pl-2 mr-2 pt-4 w-72">
-        <div class="mb-8 shadow-2xl">
-            <form action="#" class="w-full pr-8 pt-4 text-xs">
-                <label for="search" class="relative block">
-                    <img class="absolute w-4 h-4 top-1/2 -translate-y-1/2 left-3"
-                         src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/search.svg">
-                    <input id="search" data-stork="sitesearch" type="text"
-                           class="text-gray-800 pl-10 bg-white py-2 placeholder-gray-500 w-full border border-gray-600"
-                           placeholder="Type to Search">
-                </label>
-            </form>
-            <div data-stork="sitesearch-output"></div>
-        </div>
     </div>
 </header>
 
@@ -81,7 +84,7 @@
                     <div class="p-8">
                         <p class="leading-tight mb-4">Download the first few chapters of the book (including the table
                             of contents)</p>
-                        <a href="/content/static/PythonForTheLab_free_chapters.pdf">
+                        <a href="{{ SITEURL }}/static/PythonForTheLab_free_chapters.pdf">
                             <button class="shadow-sm bg-gray-600 text-white mx-4 p-4 w-full hover:bg-gray-500">Get the free chapter</button>
                         </a>
                     </div>

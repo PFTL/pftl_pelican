@@ -1,0 +1,23 @@
+# Python for the Lab
+
+> Tutorials, a book and courses on Python for experimental scientists: controlling scientific instruments, acquiring and storing data, concurrency for measurements, and writing maintainable scientific software.
+
+Python for the Lab was created by Aquiles Carattino (https://www.aquiles.me/), a physicist who started automating experiments during his PhD. The tutorials are written for researchers and engineers who build software around real laboratory hardware.
+
+## Start here
+
+- [Book: Python for the Lab]({{ SITEURL }}/books/): practical guide to instrument control with Python, with worked examples and exercises (free sample chapters available).
+- [Courses and workshops]({{ SITEURL }}/courses/): hands-on Python workshops for scientists.
+- [All tutorials]({{ SITEURL }}/blog/)
+- [About the author]({{ SITEURL }}/about/)
+
+## Tutorials
+{% for article in articles|sort(attribute='title') %}
+- [{{ article.title }}]({{ SITEURL }}/{{ article.url }}){% if article.description %}: {{ article.description|striptags|trim }}{% endif %}{{ "" }}
+{% endfor %}
+
+## Optional
+
+- [Example code for the tutorials](https://github.com/PFTL/website_example_code)
+- [Discussions and questions](https://github.com/PFTL/pftl_discussions/discussions)
+- [Hire the author]({{ SITEURL }}/hire-me/): coaching, code review and project management for scientific-instrument software.

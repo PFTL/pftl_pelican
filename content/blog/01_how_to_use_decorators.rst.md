@@ -5,7 +5,7 @@ date: 2018-03-12
 description: |
     Learn how to use decorators to validate user input before communicating
     with a device
-image: /images/cartoon_decorators.png
+image: /images/cartoon_decorators.jpg
 subtitle: 'Decorators are a great way to abstract patterns away from functions and classes'
 tags: 
   - Decorators

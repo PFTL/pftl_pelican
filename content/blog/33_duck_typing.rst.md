@@ -3,7 +3,7 @@ author: Aquiles Carattino
 slug: duck-typing-or-how-to-check-variable-types
 date: '2019-06-11'
 description: What duck typing means how can it affect your program architecture
-image: '/images/duck_typing.png'
+image: '/images/duck_typing.jpg'
 subtitle: What duck typing means how can it affect your program architecture
 tags: [functions, methods, dynamic language, typing, types]
 title: 'Duck Typing, or how to check variable types'

@@ -3,23 +3,47 @@
 {% block meta_header %}
 <meta name="description"
       content="We are experts at controlling scientific instruments with Python. From labs to companies that want to bring their software to the next level.">
-<link rel="canonical" href="{{ SITEURL }}">
+<link rel="canonical" href="{{ SITEURL }}/">
 <!-- Open Graph / Facebook -->
 <meta property="og:site_name" content="Python for the Lab">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ SITEURL }}">
+<meta property="og:url" content="{{ SITEURL }}/">
 <meta property="og:title" content="Python for the Lab">
 <meta property="og:description" content="Helping labs and companies control scientific instruments with Python">
-<meta property="og:image" content="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/static/img/pftl_OG.png">
+<meta property="og:image" content="{{ SITEURL }}/static/img/pftl_OG.png">
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="{{ SITEURL }}">
-<meta property="twitter:title" content="Python for the Lab">
-<meta property="twitter:description" content="Helping labs and companies control scientific instruments with Python">
-<meta property="twitter:image" content="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/static/images/pftl_OG.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python for the Lab">
+<meta name="twitter:description" content="Helping labs and companies control scientific instruments with Python">
+<meta name="twitter:image" content="{{ SITEURL }}/static/img/pftl_OG.png">
 <meta name="twitter:creator" content="@aquicarattino">
 
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": SITEURL ~ "/#organization",
+      "name": "Python for the Lab",
+      "url": SITEURL ~ "/",
+      "logo": SITEURL ~ "/static/img/pftl_OG.png",
+      "description": "Tutorials, books and courses on Python for experimental scientists and instrument control.",
+      "founder": AUTHOR_PERSON,
+      "sameAs": ["https://github.com/PFTL"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": SITEURL ~ "/#website",
+      "name": "Python for the Lab",
+      "url": SITEURL ~ "/",
+      "inLanguage": "en",
+      "publisher": {"@id": SITEURL ~ "/#organization"}
+    }
+  ]
+}|tojson }}
+</script>
 {% endblock %}
 
 {% block body %}
@@ -27,7 +51,7 @@
     <div class="lg:max-w-6xl lg:mx-auto">
         <nav class="absolute lg:relative w-full">
             <div class="flex p-3 items-center justify-between">
-                <a class="flex-none" href="{{ SITEURL }}">
+                <a class="flex-none" href="{{ SITEURL }}/">
                     <img id="site-logo" class="h-12"
                          src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/logo-classic.svg"/>
                 </a>
@@ -39,7 +63,7 @@
                 </div>
             </div>
             <div id="menu"
-                 class="pr-0 pb-8 mx-0 pt-8 pl-12 basis-full grow bg-white z-50 min-w-full hidden drop-shadow-lg border-b-8 border-b-red-700">
+                 class="pr-0 pb-8 mx-0 pt-8 pl-12 basis-full grow bg-white relative z-50 min-w-full hidden drop-shadow-lg border-b-8 border-b-red-700">
                 {% include "nav_menu.html" %}
             </div>
         </nav>
@@ -118,7 +142,7 @@
 </div>
 
 <div class="flex items-center justify-center max-w-sm mx-auto p-8 content-center md:mt-8 lg:max-w-6xl">
-    <a href="/blog" class="text-white hover:text-white mx-auto">
+    <a href="{{ SITEURL }}/blog/" class="text-white hover:text-white mx-auto">
         <button class="p-4 bg-emerald-500 hover:shadow-2xl hover:bg-emerald-400">All the articles</button>
     </a>
 </div>
