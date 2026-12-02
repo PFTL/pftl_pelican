@@ -2,11 +2,12 @@
 author: Aquiles Carattino
 slug: how-control-arduino-computer-using-python
 date: '2020-02-04'
-description: Learn how to program an Arduino in order to communicate with it through Python
+modified: 2026-12-02
 image: '/images/python-arduino-fullsize.width-800.jpg'
 subtitle: Learn how to program an Arduino in order to communicate with it through Python
 tags: [driver, arduino, control]
-title: How to control an Arduino from the computer using Python
+title: "How to Program and Control an Arduino with Python (pySerial)"
+description: "Program an Arduino and control it from Python with pySerial: blink an LED, read analog signals, trigger measurements and query the board from your PC."
 ---
 
 Arduinos may be one of the most disruptive electronic developments of the past decade. They opened a world of possibilities to quickly prototype solutions in professional settings but also opened the door for enthusiasts to learn about electronics and microcontrollers. In this article, we are going to see how to get started with an Arduino board and how to control it from a computer using Python. 
@@ -16,6 +17,31 @@ An Arduino is an electronics board packaging a micro-controller unit plus passiv
 To get started, we assume you have access to an Arduino, such as the Uno, but most of the available ones are going to work fine. The Nano, Micro, Due, Mega, they all have different specifications, but the way you program and interface with them is more or less the same. In this article, we are not going to discuss electronics and how to build circuits, but just about the software side, so you can follow along even if you don't have an Arduino board at hand. 
 
 The main goal of this tutorial is to show you how you can communicate with an Arduino using Python. This involves cleverly programming the Arduino and understanding some basic Python libraries which will allow you to build solutions very quickly. 
+
+## Can you program an Arduino with Python?
+
+Not directly, at least not on the classic boards. An Arduino Uno or Mega runs a program (a *sketch*) written in C++ and uploaded with the Arduino IDE. Python runs on your computer and talks to the board through the USB cable, which behaves as a serial port. In practice, there are three ways of combining Arduino and Python:
+
+| Approach | What runs on the Arduino | What you write in Python | Best for |
+|---|---|---|---|
+| **Your own sketch + pySerial** (this article) | A short C++ program that understands your commands | `serial.Serial(...)`, `write()` and `readline()` | Measurements with precise timing, custom devices, learning how instruments work |
+| **Firmata (Telemetrix, pyFirmata2)** | A ready-made firmware you upload once | Pin-level calls, such as setting a digital pin high | Quick prototypes, toggling pins and reading sensors without writing C++ |
+| **MicroPython** | Python itself | The whole program | Boards that support it, such as the Nano ESP32 or Nano RP2040 Connect |
+
+For example, after uploading the Telemetrix firmware to the board (the instructions are in the [Telemetrix documentation](https://mryslab.github.io/telemetrix/)), switching on the LED on pin 13 from Python takes only a few lines:
+
+```python
+from telemetrix import telemetrix
+
+board = telemetrix.Telemetrix()  # finds the board automatically
+board.set_pin_mode_digital_output(13)
+board.digital_write(13, 1)
+board.shutdown()
+```
+
+Firmata-based libraries are convenient, but every action is a message between the computer and the board, so timing depends on your computer. When you need to trigger a measurement at a precise moment, or build a device that behaves like a lab instrument, writing your own sketch is the better option. That is what we will do in the rest of this article, and it is the same approach used for the [Python for the Lab DAQ]({filename}46_building_PFTL_daq.md).
+
+*Updated in December 2026 for Python 3.13 and pySerial 3.5. The Telemetrix snippet was checked against the library, not on hardware.*
 
 ## Getting Started With Arduino
 If you have an Arduino or equivalent at hand, the first thing you must do is installing the Arduino IDE. You can download it from [here](https://www.arduino.cc/en/Main/Software). Even though you can develop code online, I strongly suggest you have the tools on your computer, and use version control. For bigger projects, like the one we are going to build here, it is very handy to keep everything in the same place. 

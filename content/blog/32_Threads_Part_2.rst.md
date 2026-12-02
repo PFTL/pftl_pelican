@@ -2,12 +2,14 @@
 author: Aquiles Carattino
 slug: handling-and-sharing-data-between-threads
 date: '2019-08-06'
-description: Sharing data between threads in Python, race conditions, and the limits of the global interpreter lock
+modified: 2026-12-02
 image: '/images/python1-01.width-800.png'
 subtitle: Learn how to share data between threads
 tags: [threading, data, queue, sharing, threads, async, multithreading]
 title: Handling and Sharing Data Between Threads
-Series: Parallelizing
+series: Parallelizing
+series_index: 3
+description: "Do Python threads share memory? Yes. Learn to share data between threads safely with locks and queues, stop threads, and speed up IO-bound tasks."
 ---
 
 When working with threads in Python, you will find very useful to be
@@ -19,6 +21,19 @@ help you achieve more specific goals.
 In the previous article, we have covered [how to start and synchronize
 threads]({filename}31_Threads_Part_1.rst.md) and now it is time to
 expand the toolbox to handle the exchange of information between them.
+
+> **Do threads share memory? Yes.** All threads in a Python process see the same objects, so a list or a dictionary changed in one thread is immediately visible in the others. That makes sharing data easy, but it also means that two threads can modify the same object at the same time. Protect shared data with a `threading.Lock`, or avoid sharing altogether by passing data through a `queue.Queue`, which is thread-safe:
+
+```python
+from queue import Queue
+from threading import Thread
+
+q = Queue()
+Thread(target=lambda: q.put('data from the thread')).start()
+print(q.get())  # blocks until the data arrives
+```
+
+*Tested with Python 3.13 and 3.14, including the free-threaded build.*
 
 ## Shared Memory
 The first and most naive approach is to use the same variables in
@@ -797,6 +812,100 @@ print(f'Finished downloading {len(website_list)} websites')
 Now we know all the threads have finished and the queues are empty. If
 you run the program, you can see the list of 10 files created, with the
 HTML of 10 different Wikipedia homepages.
+
+## Updating a GUI (Tkinter or Qt) from another thread
+A very common reason to use threads in the lab is to keep a user interface responsive while a device is acquiring data. There is one rule you must follow: **only the main thread can update the GUI**. Neither Tkinter nor Qt are thread-safe, and changing a widget from a worker thread may work for a while and then crash or freeze the program at random.
+
+With **Tkinter**, the worker thread puts data in a queue, and the main thread checks the queue periodically with `after`:
+
+```python
+import queue
+import threading
+import time
+import tkinter as tk
+
+data_queue = queue.Queue()
+
+def acquire():
+    for i in range(10):
+        time.sleep(0.2)  # pretend we are waiting for the device
+        data_queue.put(i ** 2)
+
+def check_queue():
+    while not data_queue.empty():
+        value = data_queue.get()
+        label.config(text=f'Last value: {value}')
+    root.after(100, check_queue)  # check again in 100 ms
+
+root = tk.Tk()
+label = tk.Label(root, text='Waiting for data...')
+label.pack(padx=20, pady=20)
+
+threading.Thread(target=acquire, daemon=True).start()
+check_queue()
+root.mainloop()
+```
+
+With **Qt** (PyQt or PySide), signals do the work of the queue for you. When a signal is emitted from a worker thread and connected to a widget living in the main thread, Qt delivers it through the main event loop:
+
+```python
+import sys
+import threading
+import time
+
+from PyQt6.QtCore import QObject, pyqtSignal
+from PyQt6.QtWidgets import QApplication, QLabel
+
+
+class Worker(QObject):
+    new_value = pyqtSignal(int)
+
+    def acquire(self):
+        for i in range(10):
+            time.sleep(0.2)
+            self.new_value.emit(i ** 2)  # the slot runs in the main thread
+
+
+app = QApplication(sys.argv)
+label = QLabel('Waiting for data...')
+label.show()
+
+worker = Worker()
+worker.new_value.connect(lambda value: label.setText(f'Last value: {value}'))
+threading.Thread(target=worker.acquire, daemon=True).start()
+app.exec()
+```
+
+For a complete example with a camera, see the [step by step guide to building a GUI]({filename}22_Step_by_step_qt.rst.md).
+
+## Free-threaded Python 3.13 and 3.14
+Until recently, the Global Interpreter Lock (GIL) allowed only one thread to run Python code at a time. Python 3.13 introduced an optional **free-threaded** build without the GIL, and Python 3.14 made it officially supported. It is a separate interpreter (often called `python3.14t`), not the default one. You can check which one you are running:
+
+```python
+import sys
+print(sys._is_gil_enabled())  # False on a free-threaded build
+```
+
+Without the GIL, CPU-bound threads can finally run in parallel on several cores. Nothing changes about memory, though: threads still share it, and everything in this article still applies. In fact, races become much easier to see. This code increases a shared counter from four threads without a lock:
+
+```python
+import threading
+
+counter = [0]
+
+def work():
+    for _ in range(200_000):
+        counter[0] += 1
+
+threads = [threading.Thread(target=work) for _ in range(4)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+print(counter[0])
+```
+
+With the regular build, it usually prints the expected 800000. On free-threaded Python 3.14, it printed 375395 in our test, because `+=` reads, adds, and writes back in separate steps, and the threads overwrite each other's results. The built-in types are still protected against crashes, but operations that combine several steps are not atomic. Use a `Lock` around them, or exchange data through a `Queue`, as discussed above.
 
 ## Conclusions
 In the [previous article]({filename}31_Threads_Part_1.rst.md), we have

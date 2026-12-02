@@ -2,15 +2,15 @@
 author: Aquiles Carattino
 slug: using-pyzmq-for-inter-process-communication-part-1
 date: '2018-12-17'
-description: |
-    Introduction to using sockets for communication between different
-    processes
 image: '/images/zmq.jpg'
 subtitle: |
     Introduction to using sockets for communication between different
     processes
 tags: [ZMQ, Socket, Communication, Parallel, Data]
 title: 'Using pyZMQ for inter-process communication: Part 1'
+series: pyZMQ
+series_index: 1
+description: "Inter-process communication in Python with pyZMQ: request-reply, push-pull and publish-subscribe patterns, with examples for cameras and parallel code."
 ---
 
 Working with threads and processes in Python (and in any other language)

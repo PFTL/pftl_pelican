@@ -2,11 +2,11 @@
 author: Aquiles Carattino
 slug: generators-iterables-iterators-python-when-and-where
 date: '2020-04-10'
-description: Learn the difference between different sequences in Python
 image: '/images/python-shelves-i.width-800.jpg'
 subtitle: Learn the difference between different sequences in Python
 tags: [driver, arduino, control]
 title: "Generators, Iterables, Iterators in Python: When and Where"
+description: "Generators, iterators and iterables in Python: __iter__, __next__ and __getitem__, the yield keyword, generators in classes, and when to use each one."
 ---
 Generators, Iterables, and Iterators are some of the most used tools in Python. However, we don't often stop to think about how they work, how we can develop our generators and iterables. Once you learn what you can do with them, it is possible to expand your toolbox and make your code much more efficient and pythonic. 
 

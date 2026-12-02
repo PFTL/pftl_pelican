@@ -10,6 +10,7 @@ module.exports = {
             none: 'none',
             disc: 'disc',
             square: 'square',
+            decimal: 'decimal',
         },
         extend: {
             content: {

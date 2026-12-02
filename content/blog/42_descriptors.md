@@ -2,11 +2,12 @@
 author: Aquiles Carattino
 slug: data-descriptors-bringing-attributes-next-level
 date: '2020-05-16'
-description: Deep dive into how properties work, to learn how we can develop our own solution
+modified: 2026-12-02
 image: '/images/42_decorators.width-800.png'
 subtitle: Deep dive into how properties work, to learn how we can develop our own solution
 tags: [data, decorator, pattern, description, property]
 title: "Data Descriptors: Bringing Attributes to the Next level"
+description: "Python data descriptors explained: how properties work under the hood, and how to write your own descriptors with __get__, __set__ and __set_name__."
 ---
 Descriptors in Python allow us to control how attributes of classes are accessed or modified. A pattern often encountered is defining properties to use setter and getter methods encapsulated as if they were a single attribute. In this article, we will dig into how the property decorator works, to understand how to implement our solutions. 
 
@@ -609,6 +610,45 @@ print(my_other_class._descriptors)
 ```
 
 So now you see that inheritance is working only from parent to children, as expected. 
+
+## Properties or descriptors?
+Properties are descriptors, so anything you can do with a property you can also do with a descriptor. The question is which one keeps the code simpler:
+
+| | `@property` | Custom descriptor |
+|---|---|---|
+| Defined | Inside the class, once per attribute | In its own class, reused in many classes |
+| Best for | Logic specific to one attribute | The same rule applied to many attributes (validation, units, logging) |
+| Knows the attribute name | No | Yes, through `__set_name__` |
+| Lines of code | Few | More, but written only once |
+
+For example, if many parameters of an instrument must be positive, a single descriptor avoids writing the same property again and again:
+
+```python
+class Positive:
+    def __set_name__(self, owner, name):
+        self.name = '_' + name
+
+    def __get__(self, obj, objtype=None):
+        return getattr(obj, self.name)
+
+    def __set__(self, obj, value):
+        if value <= 0:
+            raise ValueError(f'{self.name[1:]} must be positive')
+        setattr(obj, self.name, value)
+
+
+class Camera:
+    exposure_time = Positive()
+    gain = Positive()
+
+    def __init__(self):
+        self.exposure_time = 10
+        self.gain = 1
+```
+
+Setting `camera.gain = -1` raises `ValueError: gain must be positive`. If only one attribute needs that check, a property is clearer.
+
+*Tested with Python 3.13.*
 
 ## Conclusions
 We have focused this article on using descriptors as decorators, similar to how @property works. We do believe this is one of the most common patterns for descriptors, but it is by no means the only one. First, you don't need to use them as decorators for methods; they could be attributes directly defined in classes. If you check the [official documentation](https://docs.python.org/3/howto/descriptor.html#static-methods-and-class-methods) you can see examples that drill deeper into manipulating the ``__dict__`` of the objects. This degree of complexity is, however, seldom required, but please let us know in the comments if it can be useful for you. 

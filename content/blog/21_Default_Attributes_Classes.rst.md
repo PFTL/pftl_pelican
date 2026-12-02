@@ -2,11 +2,11 @@
 author: Aquiles Carattino
 slug: mutable-and-immutable-attributes-of-classes
 date: '2018-08-24'
-description: 'Understanding how tuples which are immutable, may seem to change.'
 image: '/images/dan-gold-382057-unsplash_linkedin.width-800.jpg'
 subtitle: 'Understanding how tuples which are immutable, may seem to change.'
 tags: [Data, Types, Mutable, Immutable, Tuples]
 title: Mutable and Immutable Attributes of Classes
+description: "Mutable class attributes in Python are shared between all instances. Learn why this causes subtle bugs and how to define default attributes safely."
 ---
 
 We have seen how to leverage the differences between [mutable and

@@ -2,9 +2,6 @@
 author: Aquiles Carattino
 slug: how-to-write-a-driver-with-lantz
 date: '2018-02-23'
-description: |
-    Writing your own drivers is easy thanks to Lantz, a Python package that
-    handles different communication standards, limits, and even units.
 image: '/images/toolbox_linkedin.width-800.jpg'
 subtitle: |
     Simplifying the task of writing new drivers thanks to a lot of built-in
@@ -15,6 +12,7 @@ tags:
   - Drivers
   - Devices
 title: How to Write a Driver with Lantz
+description: "Write an instrument driver in Python with Lantz: define features and actions, add physical units, and get validation and logging for lab devices for free."
 ---
 
 Lantz is a package written by several researchers who wanted to have a

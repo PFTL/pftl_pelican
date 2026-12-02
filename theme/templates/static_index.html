@@ -17,7 +17,6 @@
 <meta name="twitter:title" content="Python for the Lab">
 <meta name="twitter:description" content="Helping labs and companies control scientific instruments with Python">
 <meta name="twitter:image" content="{{ SITEURL }}/static/img/pftl_OG.png">
-<meta name="twitter:creator" content="@aquicarattino">
 
 <script type="application/ld+json">
 {{ {
@@ -123,13 +122,13 @@
 </header>
 
 <div class="p-2 lg:max-w-6xl max-w-4xl mx-auto md:mt-16">
-    <h2 class="mx-auto text-center p-6 font-serif text-2xl md:text-4xl font-bold">Our Latest Articles</h2>
+    <h2 class="mx-auto text-center p-6 font-serif text-2xl md:text-4xl font-bold">Most Popular Guides</h2>
     <div class="grid md:content-stretch md:grid-cols-2 md:gap-x-2 md:gap-y-2 lg:grid-cols-3 lg:gap-x-4 lg:gap-y-4 ">
-        {% for article in articles[:9] %}
+        {% for featured_slug in HOMEPAGE_FEATURED %}{% for article in articles if article.slug == featured_slug %}
         <div class="group">
             <a href="{{ SITEURL }}/{{ article.url }}" class="text-gray-700 hover:text-gray-900">
-                <img class="" src="{{ article.image }}" alt="Illustration of {{ article.title }}">
-                <div class="text-gray-600 text-sm font-light p-0.5">{{ article.date.strftime('%Y-%m-%d') }}</div>
+                <img class="" src="{{ article.image }}" alt="Illustration of {{ article.title }}" loading="lazy" decoding="async">
+                <div class="text-gray-600 text-sm font-light p-0.5">{% if article.modified %}Updated {{ article.modified.strftime('%Y-%m-%d') }}{% else %}{{ article.date.strftime('%Y-%m-%d') }}{% endif %}</div>
                 <h3 class="font-serif leading-6 text-2xl font-bold pb-2">{{ article.title }}</h3>
                 <div class="font-sans text-sm font-light">{{ article.summary|striptags }}</div>
                 <div class="p-2 inline-block font-sm"><span
@@ -137,7 +136,7 @@
                 </div>
             </a>
         </div>
-        {% endfor %}
+        {% endfor %}{% endfor %}
     </div>
 </div>
 

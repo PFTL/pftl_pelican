@@ -2,9 +2,6 @@
 author: Aquiles Carattino
 slug: controlling-a-national-instruments-card-with-python
 date: '2018-02-21'
-description: |
-    Don't depend on Labview; learn how to control National Instruments cards
-    directly with Python.
 image: '/images/writing-machine_linkedin.width-800.jpg'
 subtitle: |
     Don't depend on Labview; learn how to control National Instruments cards
@@ -16,6 +13,7 @@ tags:
   - NI DAQ
   - PyDAQmx
 title: Controlling a National Instruments Card with Python
+description: "Control a National Instruments DAQ card from Python instead of LabVIEW with PyDAQmx: read analog inputs, write outputs and run synchronized tasks."
 ---
 
 One of the most common devices in a lab is a National Instruments

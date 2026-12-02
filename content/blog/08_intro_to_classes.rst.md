@@ -2,7 +2,6 @@
 author: Aquiles Carattino
 slug: a-primer-on-classes-in-python
 date: '2018-05-22'
-description: A practical approach to working with classes in python
 image: '/images/daniel-cheung-129841-unsplash_linkedin.width-800.jpg'
 subtitle: A practical approach to working with classes in python
 tags: 
@@ -10,6 +9,7 @@ tags:
   - Object oriented
   - beginner
 title: "A Primer on Classes in Python"
+description: "A practical primer on Python classes for scientists: define a class, initialize it, add attributes and properties, use inheritance and customize printing."
 ---
 
 Python is an object-oriented programming (OOP) language. Object-oriented

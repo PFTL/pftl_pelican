@@ -2,19 +2,66 @@
 author: Aquiles Carattino
 slug: how-create-setup-file-your-project
 date: '2020-01-20'
-description: Create a setup file to ease the use of your libraries
+modified: 2026-12-02
 image: '/images/Python-setup.width-800.jpg'
 subtitle: Create a setup file to ease the use of your libraries
 tags: [environment, path, setup, install, package]
-title: How to create a setup file for your project
+title: "Packaging a Python Project: pyproject.toml and setup.py"
+description: "Package your Python project with pyproject.toml or setup.py: editable installs, dependencies, entry points, and installing from GitHub with pip."
 ---
 
-When you develop software, at some point you will want other people to be able to use what you have built. Sometimes it is handy if you can quickly use the code you developed yourself in the past on a new machine or a different virtual environment. We have already seen that <:Complete Guide to Imports in Python: Absolute, Relative, and More|for importing> to work properly, it is very important to have well-defined packages, and that Python knows where to find them. 
+When you develop software, at some point you will want other people to be able to use what you have built. Sometimes it is handy if you can quickly use the code you developed yourself in the past on a new machine or a different virtual environment. We have already seen that [for importing]({filename}37_absolute_relative_imports.md) to work properly, it is very important to have well-defined packages, and that Python knows where to find them. 
 
 With a proper setup file, Python will quickly understand where to find the package, and thus importing from other places becomes trivial. It will also be possible to quickly distribute the code with other people, diminishing the barrier of adoption. Having a **setup.py** file is the first step into being able to switch from scripts to a package on which to rely. 
 
+> **Note (2026):** new projects should describe their package in a **`pyproject.toml`** file, shown in the next section, and install it with `pip install .` or `pip install -e .`. Commands such as `python setup.py install` and `python setup.py develop` are deprecated: setuptools still runs them, but prints warnings that they will stop working. Use `pip install .` and `pip install -e .` instead. The rest of the article explains `setup.py`, which you will still find in many existing projects. The ideas (packages, dependencies, entry points, extras) are the same in both files.
+
+*Tested with Python 3.13 and setuptools 84.*
+
+## Modern packaging: pyproject.toml
+
+Assume a folder with this structure:
+
+```bash
+proj
+├── pyproject.toml
+└── my_package
+    ├── __init__.py
+    └── first.py
+```
+
+where `first.py` defines `first_function()` and a `main()` function that calls it. A complete `pyproject.toml` with dependencies, optional dependencies, and a command-line entry point looks like this:
+
+```toml
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my_package"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+]
+
+[project.optional-dependencies]
+serial = ["pyserial"]
+
+[project.scripts]
+first = "my_package.first:main"
+```
+
+From the `proj` folder, install it in development (editable) mode, including the optional dependencies:
+
+```bash
+pip install -e ".[serial]"
+```
+
+After that, `from my_package.first import first_function` works from any folder, and the command `first` is available in the terminal. Each part of this file corresponds to an argument of `setup()` discussed below: `dependencies` to `install_requires`, `optional-dependencies` to `extras_require`, and `scripts` to `entry_points`. If you have a `setup.py`, you can move its arguments to `pyproject.toml` one by one.
+
 ## Your first setup file
-The examples we are going to develop are toy examples, very similar to the ones on <:Complete Guide to Imports in Python: Absolute, Relative, and More|the article about importing>. But they will prove the point. You should start on an empty directory, the name doesn't matter, but it is important not to mix it with other things, so you can follow this article without complications. 
+The examples we are going to develop are toy examples, very similar to the ones on [the article about importing]({filename}37_absolute_relative_imports.md). But they will prove the point. You should start on an empty directory, the name doesn't matter, but it is important not to mix it with other things, so you can follow this article without complications. 
 
 Let's start by creating a file called **first.py**, with the following code inside:
 

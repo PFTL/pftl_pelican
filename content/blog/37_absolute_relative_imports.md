@@ -1,9 +1,9 @@
 ---
 date: 2019-10-04
+modified: 2026-12-02
 slug: complete-guide-to-imports-in-python-absolute-relative-and-more
 author: Aquiles Carattino
 subtitle: How to plan your code so imports are clear and clean
-description: How to plan your code so imports are clear and clean
 tags:
   - importing
   - import
@@ -12,11 +12,16 @@ tags:
   - package
 title: "Complete Guide to Imports in Python: Absolute, Relative, and More"
 image: /images/imports-blog-illustration.png
+description: "Python imports explained: absolute vs relative imports, __init__.py, sys.path, PYTHONPATH, python -m and fixing 'attempted relative import' errors."
 ---
 
 Importing is not only a matter of using external libraries, it also allows you to keep your code clean and organized. In
 this tutorial, we are going to discuss from the very basics of importing to complex topics such as lazy loading of
 modules in packages.
+
+> **Quick answer:** absolute imports (`from mypackage.module import func`) start from a folder on Python's path. Relative imports (`from .module import func`) start from the package of the current file, and they only work when the file is imported as part of a package. If you get *"attempted relative import with no known parent package"*, run the file with `python -m mypackage.module` from the folder that contains `mypackage`, or install your project with `pip install -e .` ([see below](#installing-your-project-with-pyprojecttoml-and-pip-install-e)).
+
+*Tested with Python 3.13.*
 
 ## Introduction to importing
 
@@ -395,7 +400,7 @@ for path in sys.path:
 ```
 
 We can add any directory, not only the current one. In this approach, we modify the system path only while the program
-runs. If we run two different programs, each will have its own path.
+runs. It is a quick fix, but it becomes fragile as a project grows. The [modern alternative](#installing-your-project-with-pyprojecttoml-and-pip-install-e) is to install your own code in editable mode. If we run two different programs, each will have its own path.
 
 Another option is to modify a variable in the operating system itself. This has the advantage that it can be made
 permament and all programs will share the same information. For our application, we have to modify the **PYTHONPATH**
@@ -493,6 +498,44 @@ Keeping an eye on the environment variables can avoid problems in the long run. 
 developers share the computer. Although strange in many settings, lab computers are normally shared between people, and
 the software can be edited by multiple users. Perhaps one sets environment variables pointing to specific paths which
 are not what the second person is expecting.
+
+## Installing your project with pyproject.toml and pip install -e
+
+Appending folders to `sys.path` or setting `PYTHONPATH` works, but it depends on settings that are different on every computer. The cleaner solution is to make your code an installable package. Python then finds it from any folder, any script, and any Jupyter notebook running in the same [virtual environment]({filename}03_Virtual_Environment.rst.md).
+
+A common layout looks like this:
+
+```bash
+myproject
+├── pyproject.toml
+└── src
+    └── mylab
+        ├── __init__.py
+        ├── analysis.py
+        └── instruments
+            ├── __init__.py
+            └── camera.py
+```
+
+The `pyproject.toml` file can be as short as:
+
+```toml
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mylab"
+version = "0.1.0"
+```
+
+From the `myproject` folder, install it in editable (development) mode:
+
+```bash
+pip install -e .
+```
+
+Editable mode means that Python uses the files in `src` directly, so every change you make is picked up without reinstalling. From now on, `from mylab.instruments.camera import acquire` works from any folder, without touching `sys.path`. You can learn more about packaging in our article on [creating a setup file for your project]({filename}38_creating_setup_py.md).
 
 ## Absolute Imports
 
@@ -813,6 +856,43 @@ from .pkg_a.mod_c import function_c
 ```
 
 In this way it becomes clear that we want are importing from `pkg_a` which is in the same folder as **mod\_b**.
+
+## ImportError: attempted relative import with no known parent package
+
+This is the most common error with relative imports in current Python versions (older versions showed the `ValueError` above). Using the layout from the previous section, imagine `camera.py` contains:
+
+```python
+from ..analysis import fit
+
+
+def acquire():
+    return 'image, ' + fit()
+
+
+if __name__ == '__main__':
+    print(acquire())
+```
+
+Running the file directly fails:
+
+```bash
+$ python src/mylab/instruments/camera.py
+ImportError: attempted relative import with no known parent package
+```
+
+When you run a file by its path, Python treats it as a standalone script called `__main__`, not as a module inside the `mylab` package. Therefore, there is no parent package for the `..` to refer to. There are two ways of solving it:
+
+1. **Run it as a module** with `-m`, from the folder that contains the package, and using dots instead of slashes:
+
+    ```bash
+    $ cd src
+    $ python -m mylab.instruments.camera
+    image, fit done
+    ```
+
+2. **Install the project** with `pip install -e .` as shown above. Then `python -m mylab.instruments.camera` works from any folder.
+
+What you should not do is replace the relative import with `sys.path` manipulations inside the module. It hides the problem on your computer and breaks on everybody else's.
 
 ## Mixing Absolute and Relative
 

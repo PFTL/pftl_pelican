@@ -7,6 +7,7 @@ FEED_DOMAIN = SITEURL
 
 EXTRA_PATH_METADATA = {
     'static/robots.txt': {'path': 'robots.txt'},
+    'static/_headers': {'path': '_headers'},
     }
 
 STATIC_EXCLUDE_SOURCES = False

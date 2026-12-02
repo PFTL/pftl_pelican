@@ -2,11 +2,11 @@
 author: Aquiles Carattino
 slug: python-tip-using-else-loops
 date: 2020-05-25
-description: Learn how to use the else block with for and while loops
 image: '/images/else_in_loops.jpg'
 subtitle: Learn how to use the else block with for and while loops
 tags: [loops, for, while, else, tips] 
 title: "Python Tip: Using Else with Loops"
+description: "Python's else block on for and while loops runs when the loop ends without break. Learn how it works and when it makes search loops cleaner and clearer."
 ---
 
 Most likely, you are aware of how to use the ``else`` statement with an ``if`` clause. However, Python also allows us to use them with loops. They are straightforward to understand and open some exciting possibilities. Before continuing, remember that ``else`` in this context should be called ``no-break``. 

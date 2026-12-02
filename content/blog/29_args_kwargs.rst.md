@@ -2,11 +2,11 @@
 author: Aquiles Carattino
 slug: what-are-args-and-kwargs-and-when-to-use-them
 date: '2019-03-10'
-description: How to develop functions with a variable number of arguments
 image: '/images/luca-bravo-217276-unsplash_linkedin.width-800.jpg'
 subtitle: How to develop functions with a variable number of arguments
 tags: [functions, methods, arguments, packing, unpacking, args, kwargs]
 title: What are args and kwargs and when to use them
+description: "What *args and **kwargs mean in Python, how to write functions with a variable number of arguments, and when you should and should not use them."
 ---
 
 If you have worked with Python for long enough, probably you have

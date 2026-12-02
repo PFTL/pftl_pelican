@@ -2,7 +2,7 @@
 author: Aquiles Carattino
 slug: mutable-and-immutable-objects
 date: '2018-08-23'
-description: Understanding the differences in data types to make better programs
+modified: 2026-12-02
 image: '/images/rawpixel-274862-unsplash_linkedin.width-800.jpg'
 subtitle: Understanding the differences in data types to make better programs
 tags: 
@@ -11,7 +11,8 @@ tags:
   - Mutable
   - Immutable
   - Objects
-title: Mutable and Immutable Objects
+title: "Mutable and Immutable Objects in Python, and the Bugs They Cause"
+description: "Mutable vs immutable objects in Python: lists vs tuples, why mutable default arguments cause bugs in scientific code, and how to make objects immutable."
 ---
 
 People who start programming in Python quickly stumble upon the
@@ -27,6 +28,22 @@ give rise to obscure bugs, very hard to find and correct. In this
 article, we are going to discuss about the differences between lists and
 tuples, or more generally about mutable and immutable data types and how
 they can be used in your programs.
+
+> **Quick answer:** a *mutable* object can be changed after it is created; an *immutable* one cannot, so every "change" creates a new object. Two variables can point to the same mutable object, and changing it through one of them changes what the other sees.
+
+| Mutable | Immutable |
+|---|---|
+| `list`, `dict`, `set`, `bytearray` | `int`, `float`, `complex`, `bool`, `str`, `bytes` |
+| NumPy arrays, pandas DataFrames | `tuple`, `frozenset`, `None` |
+| Most instances of your own classes | Frozen dataclasses (`@dataclass(frozen=True)`) |
+
+In scientific code, this distinction causes a few classic bugs:
+
+- **Mutable default arguments:** `def add(value, results=[])` reuses the *same* list on every call, so results from one measurement leak into the next. Use `results=None` and create the list inside the function (discussed below).
+- **NumPy slices are views, not copies:** `baseline = data[:100]` shares memory with `data`, so modifying `data` later also changes `baseline`. Use `data[:100].copy()` when you need an independent array.
+- **Nested lists built with `*`:** `grid = [[0] * 3] * 2` creates two references to the same inner list, so `grid[0][0] = 1` changes both rows.
+
+*Tested with Python 3.13 and NumPy 2.4.*
 
 ## Lists and Tuples
 In Python, when you want to define a list, you can simply do the
@@ -547,7 +564,7 @@ unexpected ways if you are not careful. When projects start to grow,
 small mistakes can pile up to disastrous problems.
 
 If you want to keep learning, you can read more about
-why tuples may seem to change &lt;{filename}18\_mutable\_tuples.rst&gt;\_
+[why tuples may seem to change]({filename}18_mutable_tuples.rst.md)
 and what happens when you use [mutable or immutable variables as class
 attributes]({filename}21_Default_Attributes_Classes.rst.md).
 

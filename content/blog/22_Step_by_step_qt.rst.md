@@ -2,11 +2,11 @@
 author: Aquiles Carattino
 slug: step-by-step-guide-to-building-a-gui
 date: '2018-08-27'
-description: Using PyQt to build a GUI for your webcam
 image: '/images/yeo-khee-793533-unsplash_linkedin_isa4g3b.width-800.jpg'
 subtitle: Using PyQt to build a GUI for your webcam
 tags: [PyQt, PyQt5, Qt, GUI, OpenCV, webcam, User Interface]
 title: Step by Step Guide to Building a GUI
+description: "Build a Python GUI step by step with PyQt5 and OpenCV: show a live webcam image, use signals and slots, layouts, the MVC pattern and threads for acquiring."
 ---
 
 In this tutorial, we are going to build a Graphical User Interface (GUI)

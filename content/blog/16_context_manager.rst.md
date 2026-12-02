@@ -2,11 +2,11 @@
 author: Aquiles Carattino
 slug: the-with-command-and-custom-classes
 date: '2019-02-02'
-description: Using the with command and developing classes that support it
 image: '/images/tobias-fischer-185901-unsplash_linkedin_qmTUlG.width-800.jpg'
 subtitle: Using the with command and developing classes that support it
 tags: [Context Manager, With, Custom Classes, Patterns]
 title: The with command and custom classes
+description: "How Python's with statement works and how to write your own context managers with __enter__ and __exit__ to open and close lab devices and files safely."
 ---
 
 There is a common pattern when programming that is opening a resource,

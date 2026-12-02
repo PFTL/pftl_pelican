@@ -2,7 +2,6 @@
 author: Aquiles Carattino
 slug: documenting-with-sphinx-and-readthedocs
 date: '2018-05-31'
-description: Learn how to build beautiful documentation for your projects
 image: '/images/chuttersnap-553860-unsplash_linkedin.width-800.jpg'
 subtitle: Documentation is key for a project survival
 tags: 
@@ -13,6 +12,7 @@ tags:
   - Async
   - Advanced
 title: Documenting with Sphinx and Readthedocs
+description: "Document a Python project with docstrings, doctest and Sphinx, link modules and style the output, then publish the documentation on Read the Docs."
 ---
 
 If you have ever followed a guide on how to start programming, most

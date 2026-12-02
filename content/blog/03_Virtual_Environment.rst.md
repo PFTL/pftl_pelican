@@ -2,9 +2,6 @@
 author: Aquiles Carattino
 slug: virtual-environment-is-a-must-have-tool
 date: 2018-03-09
-description: |
-    Isolate different development environments from each other to avoid
-    overlaps
 image: '/images/virtual_environments_python.jpg'
 subtitle: |
     Isolate different development environments from each other to avoid
@@ -14,6 +11,7 @@ tags:
   - Virtual Environment
   - Development
 title: 'Virtual Environment is a Must-Have Tool'
+description: "Why every Python project needs a virtual environment: how venv works, how to create and activate one, and how to avoid package and name clashes."
 ---
 
 When you start developing software, it is of utmost importance to have

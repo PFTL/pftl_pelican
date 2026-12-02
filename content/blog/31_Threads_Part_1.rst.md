@@ -2,12 +2,13 @@
 author: Aquiles Carattino
 slug: starting-and-synchronizing-threads
 date: '2019-08-06'
-description: Learn how threads in Python can help you develop better code
 image: '/images/synchronizing_threads.jpg'
 subtitle: Learn how threads in Python can help you develop better code
 tags: [threads, async, multithreading, parallel]
 title: Starting and Synchronizing Threads
-Series: Parallelizing
+series: Parallelizing
+series_index: 2
+description: "Start and synchronize threads in Python: the threading module, shared memory, Lock and RLock, timeouts and Events to stop threads cleanly. With examples."
 ---
 
 If you have developed code for long enough, probably you have faced the

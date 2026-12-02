@@ -2,7 +2,7 @@
 author: Aquiles Carattino
 slug: storing-data-with-sqlite
 date: '2018-08-12'
-description: How to use SQLite to store data with Python
+modified: 2026-12-02
 image: '/images/tobias-fischer-185901-unsplash_linkedin.width-800.jpg'
 subtitle: How to use SQLite to store data with Python
 tags: 
@@ -16,6 +16,7 @@ tags:
 title: Storing Data with SQLite
 series: Saving Data
 series_index: 4
+description: "Use SQLite from Python to store experimental data: create tables, insert and query records, store NumPy arrays, and know when HDF5 is the better choice."
 ---
 
 Using databases for storing data may sound much more complicated than
@@ -452,7 +453,7 @@ It will raise the following error:
 sqlite3.IntegrityError: NOT NULL constraint failed: experiments.user_id
 ```
 
-## Storing Numpy Arrays into Databases
+## Storing NumPy arrays in SQLite
 
 Storing complex data into databases is not a trivial task. Databases
 specify only some data types and numpy arrays are not between them. This
@@ -551,6 +552,59 @@ advantages of databases, i.e. the capabilities to operate on the
 elements. What I mean is that with SQL it is very easy to replace a
 field in all the entries that match a criterion, for example, but you
 won't be able to do that for a numpy array, at least with SQL commands.
+
+*Tested with Python 3.13 and NumPy 2.4.*
+
+### When to use HDF5 instead, and how to combine both
+
+SQLite is excellent for many small records that you want to search: dates, sample names, temperatures, who did what. It is a poor fit for large arrays. Every time you read a row, the whole BLOB is loaded and converted, and you cannot read only a part of an array. [HDF5]({filename}02_HDF5_python.md) is the opposite: it is designed for large N-dimensional arrays, lets you read slices from disk, and supports compression, but it is not good at searching across thousands of measurements.
+
+| | SQLite | HDF5 | NumPy `.npy` files |
+|---|---|---|---|
+| Best for | Metadata, many small records | Large arrays, images, movies | One array per file |
+| Search and filter | Yes, with SQL | No, you must loop over datasets | No |
+| Read part of an array | No | Yes | Yes, with `mmap_mode` |
+| Compression | No | Yes | No (`.npz` can compress) |
+
+In practice, the most useful approach in a lab is often to combine them: keep the metadata in SQLite and the arrays in HDF5 files, storing in the database where each array lives:
+
+```python
+import sqlite3
+
+import h5py
+import numpy as np
+
+conn = sqlite3.connect('experiments.sqlite')
+conn.execute("""CREATE TABLE IF NOT EXISTS measurements (
+    id INTEGER PRIMARY KEY,
+    date TEXT,
+    sample TEXT,
+    temperature REAL,
+    file TEXT,
+    dataset TEXT)""")
+
+data = np.random.randn(1000, 1000)
+with h5py.File('run_001.h5', 'a') as f:
+    f.create_dataset('scan_01', data=data, compression='gzip')
+
+with conn:
+    conn.execute(
+        'INSERT INTO measurements (date, sample, temperature, file, dataset) VALUES (?, ?, ?, ?, ?)',
+        ('2026-12-02', 'sample_A', 4.2, 'run_001.h5', 'scan_01'),
+    )
+
+# Later: find the measurements you need with SQL, then load only those arrays
+rows = conn.execute(
+    'SELECT file, dataset FROM measurements WHERE sample = ? AND temperature < ?',
+    ('sample_A', 10),
+).fetchall()
+for file, dataset in rows:
+    with h5py.File(file, 'r') as f:
+        scan = f[dataset][:]
+conn.close()
+```
+
+You get fast searches over years of measurements, and efficient storage for the data itself. For a broader comparison, including NumPy files and Zarr, see [HDF5 vs SQLite vs NumPy vs Zarr]({filename}47_choosing_data_format.md).
 
 ## Combining Information
 

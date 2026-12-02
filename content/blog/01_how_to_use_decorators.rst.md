@@ -2,9 +2,6 @@
 author: Aquiles Carattino
 slug: how-to-use-decorators-to-validate-input
 date: 2018-03-12
-description: |
-    Learn how to use decorators to validate user input before communicating
-    with a device
 image: /images/cartoon_decorators.jpg
 subtitle: 'Decorators are a great way to abstract patterns away from functions and classes'
 tags: 
@@ -14,6 +11,7 @@ tags:
   - Validation
   - Data
 title: "How to Use Decorators to Validate Input"
+description: "Learn how Python decorators work and use them to validate input before it reaches a lab instrument, with step-by-step examples for scientists."
 ---
 
 Python is rich in resources that can shorten the time it takes to

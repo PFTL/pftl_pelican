@@ -2,7 +2,6 @@
 author: Aquiles Carattino
 slug: implementing-threads-for-measurements
 date: '2018-05-29'
-description: Learn what are the differences between a thread and a process in Python
 image: '/images/frank-mckenna-122867-unsplash_linkedin.width-800.jpg'
 subtitle: Choose between threads and processes for your experiments
 tags:
@@ -13,7 +12,9 @@ tags:
   - Async
   - Advanced
 title: Implementing Threads for Measurements
-Series: Parallelizing
+series: Parallelizing
+series_index: 1
+description: "Threads or processes for lab measurements? Run acquisitions without blocking, plot live data, stop threads safely, and learn the GIL and multiprocessing."
 ---
 
 Probably you have run into the problem of wanting to update a plot while

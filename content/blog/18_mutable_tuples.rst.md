@@ -2,11 +2,11 @@
 author: Aquiles Carattino
 slug: mutable-or-immutable-tuples
 date: '2018-08-24'
-description: 'Understanding how tuples, which are immutable, may seem to change.'
 image: '/images/michal-pechardo-502908-unsplash_linkedin.width-800.jpg'
 subtitle: 'Understanding how tuples, which are immutable, may seem to change.'
 tags: [Data, Types, Mutable, Immutable, Tuples]
 title: Mutable or Immutable Tuples
+description: "Tuples are immutable, so why can a tuple change? Learn how tuples holding mutable objects behave in Python and what that means for dictionary keys."
 ---
 
 Broadly speaking, Python variables belong to one of two types:

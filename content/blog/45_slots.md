@@ -2,12 +2,12 @@
 author: Aquiles Carattino
 slug: using-slots-in-python-limit-dynamic-attribute-creation-and-improve-speed
 date: '2021-03-21'
-description: Limiting attribute creation in Python can be useful to limit the number of mistakes users of our code can make
 image: '/images/python1-01_gq7Qcbn.width-800.png'
-modified: '2026-01-20'
+modified: 2026-12-02
 subtitle: Limiting attribute creation in Python can be useful to limit the number of mistakes users of our code can make
 tags: [classes, object oriented, dictionary, memory, slots]
 title: "Using slots in Python: limit dynamic attribute creation and improve speed"
+description: "Python __slots__ explained: block dynamic attribute creation, save memory, speed up attribute access, and how slots interact with __dict__ and inheritance."
 ---
 When we create classes, one of the biggest challenges is understanding how to handle dynamic attribute creation. Slots have the benefit of limiting attribute creation at runtime. In this article, we will explore how slots work, including a quick overview of how classes store attributes internally. 
 
@@ -314,6 +314,29 @@ AttributeError: 'Student' object has no attribute 'new_var'
 One of the reasons behind adding slots to Python was to have faster attribute access. This was discussed in [this blog post](https://python-history.blogspot.com/2010/06/inside-story-on-new-style-classes.html) from 2010, summarizing all the improvements done to classes. Essentially, slots were added to overcome potential impacts in performance. By defining slots, the programs can have a faster lookup of the data stored. Whether an increase of lookup times of around 15% impacts the overall code will depend on how often we perform the task. 
 
 The other impact of slots is lower memory usage. Since slots prevent creating a dictionary and a *weakref* (which didn't discuss in this article), each object created will require less memory. For code creating few hundreds of objects, the impact may be negligible. Still, if we are creating millions of objects, the effect can be tremendous. For example, [SQLAlchemy has a measurable effect on the use of slots](https://docs.sqlalchemy.org/en/14/changelog/migration_10.html#significant-improvements-in-structural-memory-use).
+
+## Slots with dataclasses
+Since Python 3.10, you don't need to write `__slots__` by hand if you use dataclasses. Passing `slots=True` generates them for you:
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(slots=True)
+class CameraSettings:
+    exposure_time: float = 10.0
+    gain: float = 1.0
+
+
+settings = CameraSettings()
+settings.exposure = 20
+# AttributeError: 'CameraSettings' object has no attribute 'exposure'
+# and no __dict__ for setting new attributes
+```
+
+This is the easiest way of getting the benefits discussed in this article: a typo such as `exposure` instead of `exposure_time` raises an error instead of silently creating a new attribute. You can combine it with `frozen=True` if the settings should not change after creating the object.
+
+*Tested with Python 3.13.*
 
 ## Conclusions: Deciding when is worth using slots
 Slots are a feature worth keeping in mind when developing code and, more importantly, when studying other's code. Using them for speed and memory improvements is likely to be far-fetched for most programs. It is essential to keep in mind that if a program was optimized using slots, we could easily ruin those optimizations by careless inheritance. 

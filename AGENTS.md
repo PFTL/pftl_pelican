@@ -4,8 +4,10 @@ Pelican site for https://pythonforthelab.com (apex domain; www 301s to it). It's
 
 ## Build
 
-- Python 3.13 (Netlify `PYTHON_VERSION`). Install with `pip install -r requirements.txt`.
-- Local: `make run`. Production: `make publish` (uses `settings_publish.py`, `SITEURL = https://pythonforthelab.com`). Netlify runs `make publish` and serves `output/`.
+- Python 3.13 (`.python-version`; Netlify `PYTHON_VERSION`). gensim does not build on 3.14. Install with `pip install -r requirements.txt`.
+- Local: `make run`. Production: `make publish` (uses `settings_publish.py`, `SITEURL = https://pythonforthelab.com`). `output/` is generated and not committed.
+- **Cloudflare** (static-assets Worker, `wrangler.jsonc`): Workers Builds build command `pip install -r requirements.txt && make publish`, deploy command `npx wrangler deploy`. `content/static/_headers` is copied to `output/_headers`. www is not attached to the Worker: give `www` a proxied DNS record and a Redirect Rule `www.pythonforthelab.com/*` → `https://pythonforthelab.com/${1}` (301, keep query string). Per D4, keep "Block AI bots" off.
+- Netlify (`netlify.toml`) still works the same way until the DNS moves.
 - There is no site search. Stork was removed on purpose in Dec 2026 for page weight, so don't re-add it.
 
 ## Content rules

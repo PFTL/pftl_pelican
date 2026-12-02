@@ -2,11 +2,11 @@
 author: Aquiles Carattino
 slug: building-a-crm-with-jupyter-notebooks
 date: '2019-02-12'
-description: Manage customer relationships with Python
 image: '/images/rawpixel-760036-unsplash_linkedin.width-800.jpg'
 subtitle: Manage customer relationships with Python
 tags: [CRM, Jupyter, Databases, Relational, SQLAlchemy, SQLite, Customers, email]
 title: Building a CRM with Jupyter Notebooks
+description: "Build a simple CRM with Jupyter notebooks and Python: send and receive email, store contacts in a database, and avoid sending the same message twice."
 ---
 
 This tutorial is going to be off-topic compared to the others on the

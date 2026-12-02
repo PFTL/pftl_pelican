@@ -2,7 +2,6 @@
 author: Aquiles Carattino
 slug: learning-not-to-handle-exceptions
 date: '2018-06-04'
-description: Learn how to deal with exceptions in Python
 image: '/images/cody-davis-253928-unsplash_linkedin.width-800.jpg'
 subtitle: Learn how to deal with exceptions in Python
 tags: 
@@ -13,6 +12,7 @@ tags:
   - Catch
   - Handling
 title: 'Learning (not) to Handle Exceptions'
+description: "Handle exceptions in Python the right way: try/except/else/finally, catching specific errors, re-raising, reading tracebacks and writing custom exceptions."
 ---
 
 When you develop code, it is almost impossible not to run into an

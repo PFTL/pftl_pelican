@@ -2,14 +2,17 @@
 author: Aquiles Carattino
 slug: getting-started-with-basler-cameras
 date: '2021-02-27'
-description: Learn how to use pypylon to control the acquisition of images from cameras
+modified: 2026-12-02
 image: '/images/python-basler.width-800.jpg'
 subtitle: Learn how to use pypylon to control the acquisition of images from cameras
 tags: [microscopy, video, pypylon, camera, basler]
-title: "Acquiring images from Basler Cameras"
+title: "pypylon Tutorial: Acquiring Images from Basler Cameras with Python"
+description: "pypylon tutorial: acquire images from Basler cameras in Python, change exposure and other parameters, grab in free-run mode, use callbacks and buffers."
 ---
 Basler offers a wide range of cameras that can be used for microscopy, computer vision, or even as security cameras. One of the cameras' advantages is that they come with a software development kit that makes them easy to integrate into our projects. Basler puts continuous effort into maintaining PyPylon, the Python bindings for their drivers. This tutorial will focus on learning how to get started with the cameras and how to leverage the existing Pylon Viewer to speed up our development. 
 
+
+*Tested with Python 3.13 and pypylon 26 (using pylon's camera emulator, `PYLON_CAMEMU=1`).*
 
 ## Installing
 To work with Basler cameras using Python, we must install the PyPylon package, which is the Python wrapper for the Pylon SDK. Basler's team improved the installation scripts of the package in the last few months, and it is now possible to install like any other package:
@@ -203,6 +206,23 @@ print(f'Acquired {i} frames in {time.time()-t0:.0f} seconds')
 camera.Close()
 ```
 
+### Choosing a GrabStrategy
+
+`OneByOne` is not the only option, and choosing the right strategy matters when your code cannot keep up with the camera:
+
+| Strategy | What `RetrieveResult` gives you | Use it when |
+|---|---|---|
+| `GrabStrategy_OneByOne` | Every frame, in order | You need all frames, for example to record a movie |
+| `GrabStrategy_LatestImageOnly` | Only the newest frame; older ones are discarded | Live preview in a GUI, where showing old frames only adds lag |
+| `GrabStrategy_LatestImages` | The newest *N* frames (set with `camera.OutputQueueSize`) | You need a short recent history, but not everything |
+| `GrabStrategy_UpcomingImage` | The next frame acquired after you ask | Single snapshots on demand (not available for every camera type) |
+
+For a live view, the change is a single line:
+
+```python
+camera.StartGrabbing(pylon.GrabStrategy_LatestImageOnly)
+```
+
 ## Timeout when retrieving the result
 In the examples we've seen so far, we have set everything to avoid problems. However, we are one step away from getting into trouble. We are using an exposure time of 50ms and a timeout of 100ms when retrieving the result. It is worth exploring what would happen if the timeout is shorter than the exposure time. 
 
@@ -381,8 +401,73 @@ I, personally, like allocating buffers not by numbers but by the total memory th
 
 It is important to note that the ``InstantCamera`` objects create two queues. One is a queue of buffers that the low-level API can use to store data. The other is a queue of the data waiting to be read. Each time a new grab element is available, the ``RetrieveResult`` thread gets notified, and the loop keeps going. Releasing the grab results is important, or we risk running out of available buffers where Pylon can store the incoming frames. 
 
+## Hardware and software triggers
+In free-run mode, the camera decides when to acquire. In experiments, we often want something else to decide: a laser pulse, a stage that reached its position, or our own Python code. That is what triggers are for. To acquire a frame every time a signal arrives on the camera's input `Line1`:
+
+```python
+camera.Open()
+camera.TriggerSelector.Value = 'FrameStart'
+camera.TriggerMode.Value = 'On'
+camera.TriggerSource.Value = 'Line1'
+camera.TriggerActivation.Value = 'RisingEdge'
+
+camera.StartGrabbing(pylon.GrabStrategy_OneByOne)
+while camera.IsGrabbing():
+    grab = camera.RetrieveResult(5000, pylon.TimeoutHandling_ThrowException)
+    if grab.GrabSucceeded():
+        print('Got a triggered frame')
+```
+
+Note the longer timeout: the camera waits for the external signal, and `RetrieveResult` waits with it. To trigger from Python instead, use `'Software'` as the source and execute the trigger yourself:
+
+```python
+camera.TriggerSource.Value = 'Software'
+camera.StartGrabbing(pylon.GrabStrategy_OneByOne)
+for _ in range(10):
+    if camera.WaitForFrameTriggerReady(1000, pylon.TimeoutHandling_ThrowException):
+        camera.ExecuteSoftwareTrigger()
+    grab = camera.RetrieveResult(1000, pylon.TimeoutHandling_ThrowException)
+camera.StopGrabbing()
+camera.TriggerMode.Value = 'Off'
+```
+
+The names of the lines and the available trigger options depend on the camera model. The Pylon Viewer lists them under *Acquisition Control*, and you can also read them from Python with `camera.TriggerSource.Symbolics`. Remember to set `TriggerMode` back to `'Off'`: the setting persists, and a camera left in trigger mode looks as if it stopped working.
+
+## Saving images to HDF5
+Saving each frame as a separate PNG quickly becomes unmanageable. A better option for movies is to store all frames in a single [HDF5 file]({filename}02_HDF5_python.md), together with the camera settings:
+
+```python
+import h5py
+import numpy as np
+from pypylon import pylon
+
+camera = pylon.InstantCamera(pylon.TlFactory.GetInstance().CreateFirstDevice())
+camera.Open()
+
+n_frames = 100
+width, height = camera.Width.Value, camera.Height.Value
+
+with h5py.File('movie.h5', 'w') as f:
+    movie = f.create_dataset('movie', shape=(n_frames, height, width), dtype=np.uint8,
+                             chunks=(1, height, width), compression='gzip')
+    movie.attrs['exposure_us'] = camera.ExposureTime.Value
+    movie.attrs['model'] = camera.GetDeviceInfo().GetModelName()
+
+    camera.StartGrabbingMax(n_frames, pylon.GrabStrategy_OneByOne)
+    i = 0
+    while camera.IsGrabbing():
+        with camera.RetrieveResult(1000, pylon.TimeoutHandling_ThrowException) as grab:
+            if grab.GrabSucceeded():
+                movie[i] = grab.Array
+                i += 1
+
+camera.Close()
+```
+
+`StartGrabbingMax` stops the acquisition after the given number of frames, so the loop ends by itself. The `dtype` must match the pixel format of the camera: `uint8` for `Mono8`, `uint16` for 10 or 12-bit formats. Using the `with` statement releases each buffer as soon as it is copied to the file. If you don't know the number of frames in advance, use a resizable dataset as explained in the HDF5 article.
+
 ## Moving Further
-Basler cameras offer many more possibilities than the ones covered in this tutorial. For example, we haven't discussed triggers, which can be both software or hardware-based. Many models have input-output pins that can be used in combination with other electronics to better control the acquisition cycle. And we haven't covered advanced topics, such as working with multiple cameras, receiving events, or the access to *chunk features*. 
+Basler cameras offer many more possibilities than the ones covered in this tutorial. For example, many models have output pins that can be used in combination with other electronics to synchronize the rest of the experiment with the acquisition. And we haven't covered advanced topics, such as working with multiple cameras, receiving events, or the access to *chunk features*. 
 
 All these topics are covered in detail in the documentation that can be accessed from the Pylon viewer's help menu. Once the essential topics are understood, it is easier to start implementing other features. 
 

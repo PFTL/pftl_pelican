@@ -2,15 +2,13 @@
 author: Aquiles Carattino
 slug: what-are-hashable-objects
 date: '2018-08-27'
-description: |
-    Hashable objects are at the root of Python dictionaries, understand how
-    they work.
 image: '/images/yeo-khee-793533-unsplash_linkedin.width-800.jpg'
 subtitle: |
     Hashable objects are at the root of Python dictionaries, understand how
     they work.
 tags: [Hashable, Objects, Dictionaries, Hash]
 title: What are Hashable Objects
+description: "What hashable means in Python, why dict keys and set items must be hashable, and how to define __hash__ and __eq__ correctly for your own classes."
 ---
 
 To understand hashable objects in Python, it is important to review what

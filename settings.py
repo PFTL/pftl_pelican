@@ -55,6 +55,19 @@ INDEX_SAVE_AS = 'blog/index.html'
 # Only the blog listing; tag/category/author/archive overview pages are thin and unlinked.
 DIRECT_TEMPLATES = ['index']
 
+# Evergreen articles shown on the homepage, in this order (slugs).
+HOMEPAGE_FEATURED = [
+    'handling-and-sharing-data-between-threads',
+    'how-to-use-hdf5-files-in-python',
+    'getting-started-with-basler-cameras',
+    'python-tip-ready-publish-matplotlib-figures',
+    'complete-guide-to-imports-in-python-absolute-relative-and-more',
+    'storing-data-with-sqlite',
+    'how-control-arduino-computer-using-python',
+    'implementing-threads-for-measurements',
+    'how-create-setup-file-your-project',
+]
+
 DEFAULT_PAGINATION = 10
 
 MARKDOWN = {
@@ -63,6 +76,8 @@ MARKDOWN = {
         'markdown.extensions.meta': {},
         'markdown.extensions.fenced_code': {},
         'markdown.extensions.admonition': {},
+        # Heading ids, so sections can be linked (#section-name).
+        'markdown.extensions.toc': {},
         },
     'output_format': 'html5',
     }

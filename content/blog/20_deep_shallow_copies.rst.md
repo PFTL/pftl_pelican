@@ -2,12 +2,24 @@
 author: Aquiles Carattino
 slug: deep-and-shallow-copies-of-objects
 date: '2019-02-04'
-description: Learn the difference between deep and shallow copies of objects in Python
+modified: 2026-12-02
 image: '/images/rebecca-georgia-269933-unsplash_linkedin.width-800.jpg'
 subtitle: Learn the difference between deep and shallow copies of objects in Python
 tags: [Data, Types, Mutable, Immutable, Objects, Copy, Memory]
-title: Deep and Shallow Copies of Objects
+title: "Deep and Shallow Copies in Python: copy vs deepcopy"
+description: "Deep vs shallow copies in Python: when copy.copy is not enough, how copy.deepcopy works, and how to control copying of custom classes with __deepcopy__."
 ---
+
+> **Quick answer:** `b = a` does not copy anything, it gives a second name to the same object. `copy.copy(a)` creates a new outer object, but the objects inside it are shared. `copy.deepcopy(a)` copies everything, recursively.
+
+| Operation | New outer object? | Inner objects | Example: `a = [[1, 2], [3]]`, then `a[0].append(9)` |
+|---|---|---|---|
+| `b = a` | No | Shared | `b` is `[[1, 2, 9], [3]]` |
+| `b = copy.copy(a)`, `a[:]`, `list(a)` | Yes | Shared | `b` is `[[1, 2, 9], [3]]` |
+| `b = copy.deepcopy(a)` | Yes | Copied | `b` is `[[1, 2], [3]]` |
+| NumPy: `b = arr.copy()` | Yes | Copied (numeric arrays) | Independent array |
+
+*Tested with Python 3.13.*
 
 Copying objects in Python seems like a trivial task, but it can have
 unexpected implications in your programs. Copying data may be achieved

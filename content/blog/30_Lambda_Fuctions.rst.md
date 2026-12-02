@@ -2,11 +2,11 @@
 author: Aquiles Carattino
 slug: intro-to-python-lambda-functions
 date: '2019-03-17'
-description: 'Anonymous functions are powerful, but they are hard to understand'
 image: '/images/lambda_functions.jpg'
 subtitle: 'Anonymous functions are powerful, but they are hard to understand'
 tags: [functions, methods, arguments, packing, unpacking, args, kwargs]
 title: Introduction to Python Lambda Functions
+description: "Python lambda functions explained: syntax, use with sorted, map and filter, pandas apply and Qt slots, plus where anonymous functions hurt readability."
 ---
 
 Some time ago, Python introduced in its syntax the possibility to define

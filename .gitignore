@@ -1,7 +1,8 @@
 node_modules/
 .idea/
 __pycache__/
-#output
+output/
+.wrangler/
 *.npy
 *.hdf5
 *.db

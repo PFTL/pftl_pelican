@@ -2,7 +2,6 @@
 author: Aquiles Carattino
 slug: storing-binary-data-and-serializing
 date: '2018-08-11'
-description: Storing data in binary format with Python
 image: '/images/joshua-sortino-215039-unsplash_linkedin.width-800.jpg'
 subtitle: Storing data in binary format with Python
 tags: 
@@ -16,6 +15,7 @@ tags:
 title: Storing Binary Data and Serializing
 series: Saving Data
 series_index: 2
+description: "Store data in binary formats with Python: text encodings, saving NumPy arrays with np.save, pickle and its risks, JSON serialization and other options."
 ---
 
 Last week we have seen how to store data into plain text files that can

@@ -2,7 +2,6 @@
 author: Aquiles Carattino
 slug: introduction-to-storing-data-in-files
 date: '2018-08-10'
-description: Storing data in plain files with Python
 image: '/images/pietro-jeng-266017-unsplash_linkedin.width-800.jpg'
 subtitle: Storing data in plain files with Python
 tags: 
@@ -16,6 +15,7 @@ tags:
 title: Introduction to Storing Data in Files
 series: Saving Data
 series_index: 1
+description: "Save scientific data to plain text files with Python and NumPy: savetxt and loadtxt, writing in columns, formatting output, flushing and storing metadata."
 ---
 
 Storing data to reuse it later is a central part in most Python

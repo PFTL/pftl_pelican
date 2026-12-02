@@ -2,11 +2,13 @@
 author: Aquiles Carattino
 slug: using-pyzmq-for-inter-process-communication-part-2
 date: '2019-03-05'
-description: ZeroMQ is a powerful library to exchange information between different processes in Python
 image: '/images/zmq_2.jpg'
 subtitle: ZeroMQ is a powerful library to exchange information between different processes in Python
 tags: [ZeroMQ, ZMQ, Socket, Communication, Parallel, Data]
 title: 'Using pyZMQ for inter-process communication: Part 2'
+series: pyZMQ
+series_index: 2
+description: "Build a camera acquisition pipeline with pyZMQ: publish frames from one process, analyse and save them in subscribers, serialize objects and use zero-copy."
 ---
 
 In this article, we are going to cover how you can leverage the

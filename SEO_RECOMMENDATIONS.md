@@ -21,7 +21,7 @@ A self-inflicted canonical/redirect conflict that dates back to 2018, and pages 
 - **D5:** past workshops are the best backlink opportunity (see §4).
 - **D6:** LinkedIn is the only social profile.
 
-## Done: branch `seo-fixes` (commit `f678bdf`, pushed, **not merged yet**)
+## Done: branch `seo-fixes` (commit `f678bdf`, merged into `main`)
 
 - [x] Stork search removed, along with the libssl/Stork download in the Netlify build (now just `make publish`).
 - [x] Trailing-slash URLs for articles and pages, so canonicals, internal links, sitemap and feed all match the served URLs.
@@ -35,18 +35,21 @@ A self-inflicted canonical/redirect conflict that dates back to 2018, and pages 
 
 ## 1. Right after merging
 
-- [ ] Merge `seo-fixes` into `main` and check the live deployment: URLs, canonicals, page weight, and that the Netlify build works without Stork.
+- [x] Merge `seo-fixes` into `main`.
+- [ ] Check the live deployment: URLs, canonicals, page weight, and that the build works without Stork (Netlify now, Cloudflare after the move: see `AGENTS.md`).
 - [ ] **Search Console:** remove `https://www.pythonforthelab.com/sitemap.xml` and submit `https://pythonforthelab.com/sitemap.xml`. Check its 5 warnings.
 - [ ] **Search Console → URL Inspection → Request indexing:**
   - the three pages where Google picked the redirecting URL: `complete-guide-to-imports-in-python-absolute-relative-and-more`, `monkey-patching-and-its-consequences`, `documenting-with-sphinx-and-readthedocs`;
   - the homepage.
-- [ ] **D6:** remove `twitter:creator` / `@aquicarattino` from `article.html`, `index.html` and `static_index.html`.
+- [x] **D6:** remove `twitter:creator` / `@aquicarattino` from `article.html`, `index.html` and `static_index.html`.
 
 ## 2. Titles, descriptions and targeted article edits
 
 All of these are edits, not rewrites. Add `modified:` and a visible "Tested with Python 3.13 / <lib> x.y" line to each.
 
-- [ ] **Titles and meta descriptions for the top 15 articles:** 130–155 characters, containing the query plus a "for scientists/lab" differentiator. Add descriptions to /books/ and /courses/. *S, M.*
+- [x] **Titles and meta descriptions for the top 15 articles** (done for all 45 articles, /books/ and /courses/): 130–155 characters, containing the query plus a "for scientists/lab" differentiator. Add descriptions to /books/ and /courses/. *S, M.*
+
+All rows below are done (Dec 2026), with `modified: 2026-12-02` and a "Tested with" line. Singletons got only the new description.
 
 | Article (source file) | Evidence | Change | Effort / impact |
 |---|---|---|---|
@@ -61,17 +64,17 @@ All of these are edits, not rewrites. Add `modified:` and a visible "Tested with
 | **Mutable/immutable** + **copies** | ~10k impressions/90d each, CTR ~0.1% | Comparison tables; a "bugs it causes in scientific code" angle in the title | S / L–M |
 | **Slots / descriptors / singleton** | positions 10–16 | `@dataclass(slots=True)`; `__set_name__`; properties-vs-descriptors table | S / L |
 
-- [ ] **Quick-answer blocks** (2–4 sentences + minimal code at the top) on the top 8 articles. They give AI answers a clean chunk to cite. *S, M.*
+- [x] **Quick-answer blocks** (2–4 sentences + minimal code at the top) on the top 8 articles. They give AI answers a clean chunk to cite. *S, M.* Done on HDF5, threads, matplotlib, imports, mutable, copies, setup.py (note) and the new formats article; Arduino got a comparison section instead. Basler and SQLite have none yet.
 
 ## 3. New pages and internal linking
 
-- [ ] **`/lab-automation/` hub:** "python lab" and "lab python" get 5.8k impressions and currently land on the homepage. Link the instrument articles (NI, Arduino, Basler, network devices, ZMQ, Lantz, PFTL DAQ), the book and the courses. *M, H.*
-- [ ] **"HDF5 vs SQLite vs NumPy vs Zarr for scientific data":** links the 4 storing articles and targets "numpy vs sqlite". *M, M.*
-- [ ] **Series navigation:** render prev/next links for the existing `series:` front matter (Parallelizing, Saving Data, ZMQ). *S, M.*
-- [ ] **"Next steps" links** at the end of the top 8 articles, pointing to the hub, book and courses. *S, M.*
-- [ ] **Homepage cards:** show the evergreen winners (threads, HDF5, Basler, matplotlib, imports, SQLite). *S, L–M.*
-- [ ] **Courses page:** add `Course` schema and a "Past workshops" list (D5). *S, M.*
-- [ ] **Core Web Vitals:** replace jQuery and jquery-migrate if `functions.js` allows; trim to 2 font families. *M, L.*
+- [x] **`/lab-automation/` hub:** "python lab" and "lab python" get 5.8k impressions and currently land on the homepage. Link the instrument articles (NI, Arduino, Basler, network devices, ZMQ, Lantz, PFTL DAQ), the book and the courses. *M, H.*
+- [x] **"HDF5 vs SQLite vs NumPy vs Zarr for scientific data":** links the 4 storing articles and targets "numpy vs sqlite". *M, M.*
+- [x] **Series navigation:** render prev/next links for the existing `series:` front matter (Parallelizing, Saving Data, ZMQ). *S, M.*
+- [x] **"Next steps" links** at the end of every article, pointing to the hub, book and courses. *S, M.*
+- [x] **Homepage cards** (`HOMEPAGE_FEATURED` in `settings.py`): show the evergreen winners (threads, HDF5, Basler, matplotlib, imports, SQLite). *S, L–M.*
+- [x] **Courses page:** add `Course` schema and a "Past workshops" list (D5). *S, M.*
+- [x] **Core Web Vitals:** jQuery, jquery-migrate (which was a 404 on every page) and `functions.js` removed; the menu is plain JS. Unused Markazi Text font dropped. *M, L.*
 
 ## 4. Backlinks and outreach
 

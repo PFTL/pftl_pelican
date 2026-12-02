@@ -1,12 +1,11 @@
 ---
-title: "How to use HDF5 files in Python"
+title: "How to Use HDF5 Files in Python (h5py Tutorial with Examples)"
 subtitle: "HDF5 allows you to store large amounts of data efficiently"
 slug: how-to-use-hdf5-files-in-python
 image: '/images/storing_data_hdf.jpg'
 date: 2018-03-19
-modified: 2026-01-09
+modified: 2026-12-02
 author: Aquiles Carattino
-description: Complete tutorial on using HDF5 files with Python
 tags:     
   - pyhdf
   - HDF5
@@ -15,6 +14,7 @@ tags:
   - storing
 series: Saving Data
 series_index: 3
+description: "HDF5 in Python with h5py: create datasets, read slices, compress and chunk data, use groups and metadata. A practical tutorial for scientific data."
 ---
 
 When dealing with large amounts of data, either experimental or simulated, saving it to several text files is not very efficient. Sometimes you need to access a specific subset of the dataset, and you don't want to load it all to memory. If you are looking for a solution that integrates nicely with numpy and pandas, then the HDF5 format may be the solution you were seeking. 
@@ -26,6 +26,22 @@ In Python, there are two libraries that can interface with the HDF5 format: [PyT
 One of the most exciting features of the HDF5 format is that data is read from the hard drive only when it is needed. Imagine you have a large array that doesn't fit in the available RAM. A clear example would be a movie, which is a series of 2D arrays. Maybe you would like to look only at a smaller region and not the full-frame. Instead of loading each frame to memory, you could directly access the required data. H5py allows you to work with data on the hard drive just as you would with an array. 
 
 In this article, we will see how you can use **h5py** to store and retrieve data from files. We will discuss different ways of storing and organizing data and how to optimize the reading process. All the examples that appear in this article are also [available on our Github repository](https://github.com/PFTL/website_example_code/tree/master/code/02_HDF5).
+
+> **Quick answer:** install h5py with `pip install h5py`, write NumPy arrays with `create_dataset`, and read back only the slice you need. Attributes hold the metadata.
+
+```python
+import h5py
+import numpy as np
+
+with h5py.File('measurement.h5', 'w') as f:
+    dset = f.create_dataset('voltage', data=np.random.randn(1000, 3))
+    dset.attrs['units'] = 'V'
+
+with h5py.File('measurement.h5', 'r') as f:
+    first_rows = f['voltage'][:10]  # only these rows are read from disk
+```
+
+*Tested with Python 3.13, h5py 3.16 and NumPy 2.4.*
 
 ## Installing
 
@@ -549,6 +565,51 @@ explicitly by doing:
 dset = f.create_dataset("autochunk", (1000, 1000), chunks=True)
 ```
 
+## Compression and chunking with `create_dataset`
+
+In real experiments, you rarely use compression, chunking and resizing in isolation. A typical case is a camera that streams frames for an unknown amount of time. All the options discussed above come together in a single call to `create_dataset`:
+
+```python
+import h5py
+import numpy as np
+
+with h5py.File('movie.h5', 'w') as f:
+    movie = f.create_dataset(
+        'movie',
+        shape=(0, 512, 512),          # start empty
+        maxshape=(None, 512, 512),    # unlimited number of frames
+        dtype=np.uint16,              # what the camera produces
+        chunks=(1, 512, 512),         # one chunk per frame
+        compression='gzip',
+        compression_opts=4,
+        shuffle=True,                 # improves compression of integers
+    )
+    for i in range(20):
+        frame = np.random.poisson(100, (512, 512)).astype(np.uint16)
+        movie.resize(movie.shape[0] + 1, axis=0)
+        movie[-1] = frame
+```
+
+A few rules of thumb when choosing these parameters:
+
+- **Choose chunks to match how you read the data.** Compression is applied chunk by chunk, so every read decompresses whole chunks. If you mostly look at full frames, one frame per chunk is a good choice. If you mostly read the time trace of a single pixel, chunks that are long along the time axis and small in space work better.
+- **Keep chunks between roughly 10 KiB and 1 MiB.** A 512x512 `uint16` frame is 512 KiB, which is inside that range.
+- **Use `shuffle=True` with integer data.** It reorders bytes before compressing and often makes files noticeably smaller at almost no cost.
+- **Use `compression='lzf'` when speed matters more than size.** LZF is much faster than gzip but compresses less, and it is only available where h5py is installed (other HDF5 tools may not read it).
+- **Check what you achieved.** `dset.id.get_storage_size() / dset.nbytes` gives the ratio between the space used on disk and the uncompressed size. For the noisy frames above it is about 0.35.
+
+If gzip is too slow for your acquisition rate, the [hdf5plugin](https://github.com/silx-kit/hdf5plugin) package adds modern filters such as Blosc2 and Zstandard, which are both fast and effective:
+
+```python
+import hdf5plugin
+
+with h5py.File('blosc.h5', 'w') as f:
+    f.create_dataset('data', data=np.arange(1_000_000),
+                     **hdf5plugin.Blosc2(cname='zstd', clevel=5))
+```
+
+Anyone reading the file also needs `import hdf5plugin` before opening it, so use these filters only when you control the software on both ends.
+
 ## Organizing Data with Groups
 We have seen a lot of different ways of storing and reading data. Now we
 have to cover one of the last important topics of HDF5 that is how to
@@ -760,6 +821,18 @@ format. You could have used YAML, XML, etc. Since it may not be obvious
 how to load the metadata stored in this way, you could add an attribute
 to the `attr` of the dataset specifying which way of serializing you
 have used.
+
+## h5py, PyTables or pandas?
+
+There are three common ways of using HDF5 from Python, and they are not interchangeable:
+
+| | h5py | PyTables | pandas (`to_hdf`) |
+|---|---|---|---|
+| Data model | N-dimensional NumPy arrays | Tables and arrays, with queries | DataFrames |
+| Best for | Images, movies, spectra, any array data | Large tables you need to search | Tabular results you analyse with pandas |
+| Files readable by other tools | Yes, plain HDF5 | Yes, with some PyTables-specific structure | Mostly only by pandas |
+
+For data coming from instruments, h5py is usually the right choice. If your data is a table of results and you already work with pandas, `df.to_hdf('results.h5', key='run_01')` and `pd.read_hdf('results.h5', 'run_01')` are the shortest path (they need the `tables` package installed). If you are still deciding whether HDF5 is the right format at all, read [HDF5 vs SQLite vs NumPy vs Zarr]({filename}47_choosing_data_format.md), or compare it with [storing data in SQLite]({filename}15_Storing_data_3.rst.md) and with [plain text and binary files]({filename}14_Storing_data_2.rst.md).
 
 ## Final thoughts on HDF5
 In many applications, text files are more than enough and provide a

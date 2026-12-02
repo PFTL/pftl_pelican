@@ -1,9 +1,23 @@
 {% extends 'base.html' %}
-{% block title %}Python courses for scientists, from instrumentation to data analysis.{% endblock %}
+{% block title %}Python Courses and Workshops for Scientists{% endblock %}
 {% block meta_header %}
 <meta name="description"
-      content="Python workshops to level up your programming skills. We work with small groups in hands-on courses to speed up your development journey.">
+      content="Hands-on Python workshops for scientists: lab automation, instrument control and research software, taught on-site at universities and research institutes.">
 <link rel="canonical" href="{{ SITEURL }}/courses/">
+<script type="application/ld+json">
+{%- set provider = {"@type": "Organization", "@id": SITEURL ~ "/#organization", "name": "Python for the Lab", "url": SITEURL ~ "/"} -%}
+{%- set courses = [
+  ("Python for the Lab", "A complete introduction to using Python for controlling lab instruments, from the initial communication through USB to abstracting use cases. Three full days, on location."),
+  ("Advanced Python for the Lab", "For people with at least two years of programming experience: sharing data between processes, documenting code and publishing packages. Three full days, on location."),
+  ("Introduction to Python for Scientists", "For scientists with some programming experience who want to solidify their Python skills. Three half-days, on location."),
+  ("Custom Python Workshop", "A workshop tailored to the needs of a research group or company, for up to 15 participants, on location."),
+] -%}
+{%- set items = [] -%}
+{%- for name, description in courses -%}
+{%- set _ = items.append({"@type": "ListItem", "position": loop.index, "item": {"@type": "Course", "name": name, "description": description, "inLanguage": "en", "provider": provider, "instructor": AUTHOR_PERSON}}) -%}
+{%- endfor -%}
+{{ {"@context": "https://schema.org", "@type": "ItemList", "name": "Python workshops for scientists", "url": SITEURL ~ "/courses/", "itemListElement": items}|tojson }}
+</script>
 {% endblock %}
 
 {% block body %}
@@ -336,6 +350,18 @@
             </div>
         </div>
     </div>
+</div>
+<div class="mt-4 md:mt-16 max-w-6xl mx-auto items-center mb-8">
+    <h2 class="font-serif text-gray-800 text-6xl font-black py-16">Past workshops</h2>
+    <p class="mb-6 text-xl font-sans leading-tight">Workshops have been taught at universities and research institutes across Europe. The course material of each one is on GitHub.</p>
+    <ul class="mb-6 text-xl font-sans leading-tight">
+        <li class="mb-2"><strong>NPL, UK National Physical Laboratory</strong>: December 2024 (<a href="https://github.com/PFTL/NPL_241202" class="text-teal-700 underline">material</a>) and April 2024 (<a href="https://github.com/PFTL/NPL240401" class="text-teal-700 underline">group 1</a>, <a href="https://github.com/PFTL/NPL240402" class="text-teal-700 underline">group 2</a>)</li>
+        <li class="mb-2"><strong>University of Hamburg</strong>, CUI graduate school: March 2020 (<a href="https://github.com/PFTL/hamburg_2020_03" class="text-teal-700 underline">material</a>)</li>
+        <li class="mb-2"><strong>FOTEC</strong>: June 2019 (<a href="https://github.com/PFTL/FOTEC_06_19" class="text-teal-700 underline">material</a>)</li>
+        <li class="mb-2"><strong>LMU Munich</strong>: April 2019 (<a href="https://github.com/PFTL/LMU_Group_1" class="text-teal-700 underline">material</a>)</li>
+        <li class="mb-2"><strong>VU Amsterdam</strong>: January 2019 (<a href="https://github.com/PFTL/VU_01_19" class="text-teal-700 underline">material</a>) and December 2018 (<a href="https://github.com/PFTL/VU_12_18" class="text-teal-700 underline">material</a>)</li>
+        <li class="mb-2"><strong>TU Delft</strong>: August 2018 (<a href="https://github.com/PFTL/Delft_18_08_09" class="text-teal-700 underline">group 1</a>, <a href="https://github.com/PFTL/Delft_18_08_13" class="text-teal-700 underline">group 2</a>)</li>
+    </ul>
 </div>
 <div class="mt-4 md:mt-16 max-w-6xl mx-auto md:min-h-screen items-center lg:mb-16 mb-8">
     <h1 class="font-serif text-gray-800 text-6xl font-black py-16">What people are saying</h1>

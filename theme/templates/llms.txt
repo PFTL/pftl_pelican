@@ -7,6 +7,7 @@ Python for the Lab was created by Aquiles Carattino (https://www.aquiles.me/), a
 ## Start here
 
 - [Book: Python for the Lab]({{ SITEURL }}/books/): practical guide to instrument control with Python, with worked examples and exercises (free sample chapters available).
+- [Python for lab automation]({{ SITEURL }}/lab-automation/): guide to all tutorials on instrument control, data acquisition, storing data and lab software.
 - [Courses and workshops]({{ SITEURL }}/courses/): hands-on Python workshops for scientists.
 - [All tutorials]({{ SITEURL }}/blog/)
 - [About the author]({{ SITEURL }}/about/)

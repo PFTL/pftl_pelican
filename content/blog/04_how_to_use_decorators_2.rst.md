@@ -2,7 +2,6 @@
 author: Aquiles Carattino
 slug: how-to-use-decorators-part-2
 date: '2018-05-18'
-description: Learn how to use decorators like a professional
 image: '/images/michael-browning-227688-unsplash_linkedin.width-800.jpg'
 subtitle: Use decorators like a professional
 tags: 
@@ -12,6 +11,7 @@ tags:
   - Data
   - Intermediate
 title: How to use decorators Part 2
+description: "Advanced Python decorators: keep docstrings with functools.wraps, pass arguments to decorators, decorate methods and classes, and write class decorators."
 ---
 
 Decorators are a very useful programming pattern that allows changing

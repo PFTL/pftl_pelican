@@ -2,9 +2,6 @@
 author: Aquiles Carattino
 slug: how-to-control-a-device-through-the-network
 date: '2018-02-28'
-description: |
-    Step by step tutorial on how to exchange information with a device
-    through the network
 image: '/images/network_cables_linkedin.width-800.jpg'
 subtitle: |
     Exchange information and trigger measurements with devices connected to
@@ -19,6 +16,7 @@ tags:
   - Flask
   - Internet
 title: How to Control a Device Through the Network
+description: "Control a lab instrument attached to another computer over the network with Python and Flask: expose the device through a web server and send it commands."
 ---
 
 In the lab, it is common to find different computers connected to

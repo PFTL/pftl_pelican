@@ -1,0 +1,29 @@
+{% extends 'policy_page.html' %}
+{# Topic hub pages: policy-page layout plus CollectionPage + BreadcrumbList JSON-LD. #}
+{% block meta_header %}
+{{ super() }}
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": SITEURL ~ "/" ~ page.url ~ "#page",
+        "name": page.title,
+        "description": page.description,
+        "url": SITEURL ~ "/" ~ page.url,
+        "inLanguage": "en",
+        "isPartOf": {"@id": SITEURL ~ "/#website"},
+        "author": AUTHOR_PERSON
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": SITEURL ~ "/"},
+          {"@type": "ListItem", "position": 2, "name": page.title, "item": SITEURL ~ "/" ~ page.url}
+        ]
+      }
+    ]
+  }|tojson }}
+  </script>
+{% endblock %}

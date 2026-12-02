@@ -1,32 +1,29 @@
 <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/prism.js"></script>
 
 <script>
-    $(document).ready(function () {
-        responsive_menu = $('#menu');
-        nav = $('nav');
-        $('#menu-button').on('click', function (e) {
-            e.preventDefault();
-            if (responsive_menu.is(':hidden')) {
-                responsive_menu.slideToggle();
-                nav.addClass('bg-white');
-                $("#site-logo").attr("src", "{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/logo-classic.svg");
-                $('hamburger').slideToggle();
-                $('#hamburger').attr('src', '{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/cross.svg');
-            } else {
-                responsive_menu.slideToggle();
-                nav.removeClass('bg-white');
-                $("#site-logo").attr("src", "{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/logo-red.svg");
-                $('#hamburger').attr('src', '{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/hamburger.svg');
-            }
-        });
-        position = $(window).height();
-        $(window).scroll(function () {
-            var currentScroll = $(window).scrollTop();
-            if (currentScroll >= position) {
-                $('#sticky_menu').addClass('lg:block');
-            } else {
-                $('#sticky_menu').removeClass('lg:block');
-            }
-        });
-    });
+    (function () {
+        var menu = document.getElementById('menu');
+        var button = document.getElementById('menu-button');
+        var nav = document.querySelector('nav');
+        var logo = document.getElementById('site-logo');
+        var hamburger = document.getElementById('hamburger');
+        var images = '{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/images/';
+        if (menu && button) {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+                var opening = menu.classList.contains('hidden');
+                menu.classList.toggle('hidden', !opening);
+                if (nav) nav.classList.toggle('bg-white', opening);
+                if (logo) logo.src = images + (opening ? 'logo-classic.svg' : 'logo-red.svg');
+                if (hamburger) hamburger.src = images + (opening ? 'cross.svg' : 'hamburger.svg');
+            });
+        }
+        var sticky = document.getElementById('sticky_menu');
+        if (sticky) {
+            var position = window.innerHeight;
+            window.addEventListener('scroll', function () {
+                sticky.classList.toggle('lg:block', window.scrollY >= position);
+            }, {passive: true});
+        }
+    })();
 </script>

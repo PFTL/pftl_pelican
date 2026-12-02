@@ -2,11 +2,11 @@
 author: Aquiles Carattino
 slug: pynta-nanoparticle-tracking-analysis
 date: '2018-12-14'
-description: A Python desktop application for nanoparticle tracking and analysis
 image: '/images/pynta_screenshot_linkedin.width-800.png'
 subtitle: A Python desktop application for nanoparticle tracking and analysis
 tags: [Nanoparticle, Tracking, Analysis, Release, Package, Desktop, Experiment]
 title: 'PyNTA: Nanoparticle Tracking Analysis'
+description: "PyNTA is an open-source Python desktop application for nanoparticle tracking analysis, built with PyQt and ZMQ. Its architecture, limitations and roadmap."
 ---
 
 [PyNTA](https://pypi.org/project/pynta/) is a program that aims at

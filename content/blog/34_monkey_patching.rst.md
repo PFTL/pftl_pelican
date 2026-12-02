@@ -2,12 +2,12 @@
 author: Aquiles Carattino
 slug: monkey-patching-and-its-consequences
 date: '2019-06-18'
-description: Replacing methods and attributes at runtime
 image: '/images/monkey_patching.jpg'
 subtitle: Replacing methods and attributes at runtime
 tags: [functions, methods, monkey patching, replacing, extending, mutable,
     immutable]
 title: Monkey Patching and its consequences
+description: "Monkey patching in Python: how to replace methods and attributes at runtime, where it helps in testing, and the hard-to-debug consequences it can have."
 ---
 
 Monkey patching is a technique that allows you to alter the behavior of
