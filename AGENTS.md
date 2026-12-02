@@ -1,0 +1,32 @@
+# Python for the Lab: Agent Guide
+
+Pelican site for https://pythonforthelab.com (apex domain; www 301s to it). It's Aquiles Carattino's oldest and most successful project: tutorials, a book and courses on Python for experimental scientists.
+
+## Build
+
+- Python 3.13 (Netlify `PYTHON_VERSION`). Install with `pip install -r requirements.txt`.
+- Local: `make run`. Production: `make publish` (uses `settings_publish.py`, `SITEURL = https://pythonforthelab.com`). Netlify runs `make publish` and serves `output/`.
+- There is no site search. Stork was removed on purpose in Dec 2026 for page weight, so don't re-add it.
+
+## Content rules
+
+- **Edit articles, don't rewrite them.** Targeted improvements are fine: new sections, updated code, titles and descriptions, internal links. Whole-article rewrites are not.
+- **Never change an article's `date:`.** When updating, add or bump `modified: YYYY-MM-DD` instead.
+- Every article needs a `description:` (130–155 chars, including the main query) and an `image:`.
+- Header images: JPEG, at most 1600 px wide, ideally under 300 KB. Never commit multi-MB PNGs.
+- Link between articles with `{filename}` links so URLs stay correct.
+
+## URL and SEO conventions
+
+- URLs end with a slash: `blog/{slug}/`, `{slug}/`. Templates link with `{{ SITEURL }}/path/`, never slashless or relative paths. Slugs in front matter have no trailing slash.
+- Every template outputs exactly one correct canonical, or `noindex` (tag/author archives, 404).
+- JSON-LD: TechArticle + BreadcrumbList on articles, Organization + WebSite on the homepage, Book on /books/, ProfilePage on /about/. The author is always `AUTHOR_PERSON` from `settings.py` (`@id https://www.aquiles.me/#person`).
+- `llms.txt` is generated from `theme/templates/llms.txt`. `robots.txt` lives in `content/static/robots.txt`.
+
+## Owner Decisions (2026-12-02; full log in `../DECISIONS.md`)
+
+- **Persona:** links with www.aquiles.me and the digital garden (notes.aquiles.me) go both ways (author box, /about/). Keep them to authorship links, not sitewide link blocks.
+- **D1:** Aquiles is not publicly the founder of Venturi Labs or Solbion; never describe him that way.
+- **D4: AI crawlers allowed.** robots.txt allows all search and training bots.
+- **D5: workshops.** The most recent was NPL (UK), December 2024 (`github.com/PFTL/NPL_241202`). Earlier workshops (NPL, LMU, VU, TU Delft, FOTEC, Hamburg) are confirmed and listed in `../DECISIONS.md`.
+- **D6: LinkedIn is the only social profile** (`https://www.linkedin.com/in/aquic/`). Remove `twitter:creator` / `@aquicarattino` and any X, Mastodon or Bluesky links.
