@@ -183,7 +183,7 @@ One of the important things to point out is that the setup process can be very h
 python setup.py develop
 ```
 
-Now, if you change any of your files, it will be reflected, in your code. For example, let's edit *file_b.py**:
+Now, if you change any of your files, it will be reflected, in your code. For example, let's edit **file_b.py**:
 
 ```python
 def function_b():

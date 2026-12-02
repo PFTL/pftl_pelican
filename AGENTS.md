@@ -5,6 +5,8 @@ Pelican site for https://pythonforthelab.com (apex domain; www 301s to it). It's
 ## Build
 
 - Python 3.13 (`.python-version`; Netlify `PYTHON_VERSION`). gensim does not build on 3.14. Install with `pip install -r requirements.txt`.
+- Dependencies: top-level packages live in `requirements.in`; `requirements.txt` is the full lock. To change or update them, edit `requirements.in` and run `uv pip compile requirements.in --python-version 3.13 --upgrade -o requirements.txt`. Pelican 4.12 caps pygments below 2.20, so the pygments ReDoS advisory (PYSEC-2026-2987) stays open until Pelican lifts the cap; it only affects build-time highlighting, which the site doesn't use (Prism runs in the browser).
+- Theme CSS: Tailwind 3.x (`theme/package.json`). After changing templates or `theme/src/style.css`, run `npx tailwindcss -i src/style.css -o static/css/tw_style.css` in `theme/` and commit the CSS.
 - Local: `make run`. Production: `make publish` (uses `settings_publish.py`, `SITEURL = https://pythonforthelab.com`). `output/` is generated and not committed.
 - **Cloudflare** (static-assets Worker, `wrangler.jsonc`): Workers Builds build command `pip install -r requirements.txt && make publish`, deploy command `npx wrangler deploy`. `content/static/_headers` is copied to `output/_headers`. www is not attached to the Worker: give `www` a proxied DNS record and a Redirect Rule `www.pythonforthelab.com/*` → `https://pythonforthelab.com/${1}` (301, keep query string). Per D4, keep "Block AI bots" off.
 - Netlify (`netlify.toml`) still works the same way until the DNS moves.

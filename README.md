@@ -19,6 +19,12 @@ uv venv --python 3.13
 uv pip install -r requirements.txt
 ```
 
+`requirements.txt` is a lock generated from `requirements.in`. To add or update a dependency, edit `requirements.in` and run:
+
+```bash
+uv pip compile requirements.in --python-version 3.13 --upgrade -o requirements.txt
+```
+
 ### Build
 
 To build the site locally:

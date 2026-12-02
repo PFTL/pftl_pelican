@@ -554,8 +554,8 @@ import from a sibling package. Imagine we have the following situation:
 └── start.py
 ```
 
-We have a **start** file in the top-level directory and two packages, **pkg\_a** and **pkg\_b**. Each one has its own *
-*\_\_init\_\_** file. The question is how can we have access to the contents of **mod\_a** from withing **mod\_b**. From
+We have a **start** file in the top-level directory and two packages, **pkg\_a** and **pkg\_b**. Each one has its own
+**\_\_init\_\_** file. The question is how can we have access to the contents of **mod\_a** from withing **mod\_b**. From
 the **start** file, the import procedure is easy:
 
 ```python
@@ -607,8 +607,8 @@ This is simple B
 This is simple
 ```
 
-However, and this is very big, **HOWEVER**, sometimes we don't want to run**start**. Instead, we want to run directly *
-*mod\_b**. If we try to run it, the following happens:
+However, and this is very big, **HOWEVER**, sometimes we don't want to run **start**. Instead, we want to run directly
+**mod\_b**. If we try to run it, the following happens:
 
 ```bash
 $ python mod_b.py

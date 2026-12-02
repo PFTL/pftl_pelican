@@ -1,0 +1,7 @@
+# Top-level dependencies. Edit this file, then regenerate the lock:
+#   uv pip compile requirements.in --python-version 3.13 -o requirements.txt
+pelican[markdown]
+pelican-series            # series: front matter, prev/next links
+pelican-similar-posts     # "similar posts" on articles (pulls gensim/numpy/scipy)
+pelican-sitemap           # sitemap.xml
+pelican-yaml-metadata     # YAML front matter (lists, block scalars)
