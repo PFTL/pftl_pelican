@@ -1103,7 +1103,7 @@ options are endless.
 
 If you build something that you would like to show to the rest, you can
 do it at [the forum](https://github.com/PFTL/pftl_discussions/discussions).
-You can also check [our book](http://pythonforthelab.com/books), in
+You can also check [our book](https://www.pythonforthelab.com/books/), in
 which we cover many more details about designing software and building
 user interfaces.
 

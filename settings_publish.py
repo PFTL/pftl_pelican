@@ -2,7 +2,7 @@ import sys
 sys.path.append('.')
 from settings import *
 
-SITEURL = u'https://pythonforthelab.com'
+SITEURL = u'https://www.pythonforthelab.com'
 FEED_DOMAIN = SITEURL
 
 EXTRA_PATH_METADATA = {

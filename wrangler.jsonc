@@ -2,11 +2,15 @@
   // Must match the Worker name in the Cloudflare dashboard.
   "name": "pythonforthelab",
   "compatibility_date": "2026-12-01",
-  // Static-assets-only Worker serving Pelican's build output.
+  // Worker serving Pelican's build output. src/worker.js 301s the apex to www.
+  "main": "src/worker.js",
   // Build command (Workers Builds): pip install -r requirements.txt && make publish
   // Deploy command: npx wrangler deploy
   "assets": {
     "directory": "./output",
+    "binding": "ASSETS",
+    // The Worker must see every request so it can redirect the apex host.
+    "run_worker_first": true,
     // Serves output/404.html with a 404 status.
     "not_found_handling": "404-page",
     // Matches the site's URL scheme: /blog/{slug}/ is served from blog/{slug}/index.html
@@ -16,9 +20,10 @@
   // Only the custom domain should be indexable: no *.workers.dev copy of the site.
   "workers_dev": false,
   "preview_urls": false,
-  // www is NOT attached here: it must 301 to the apex via a Cloudflare
-  // Redirect Rule (see AGENTS.md), otherwise it would serve a duplicate site.
+  // Canonical host is www. The apex is attached too, only so the Worker can
+  // 301 it to www (see src/worker.js).
   "routes": [
+    { "pattern": "www.pythonforthelab.com", "custom_domain": true },
     { "pattern": "pythonforthelab.com", "custom_domain": true }
   ]
 }
